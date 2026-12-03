@@ -1,33 +1,134 @@
-/* Variables de tema global */
-:root[data-theme='light'] {
-  --bg-primary: #ffffff;
-  --bg-secondary: #f8fafc;
-  --text-primary: #1e293b;
-  --text-secondary: #64748b;
-  --navbar-bg: #2d2d2d;
+:root {
+  --navbar-bg: #1565c0;
+  --page-bg: #f8fafc;
+  --panel-bg: #ffffff;
+  --panel-inset: #edf4ff;
+  --ink: #17253a;
+  --muted-ink: #465972;
+  --edge: #d6e0ed;
+  --focus: #124b9c;
+  --auth-overlay-start: rgba(25, 118, 210, 0.12);
+  --auth-overlay-end: rgba(255, 255, 255, 0.85);
 }
 
 :root[data-theme='dark'] {
-  --bg-primary: #121212;
-  --bg-secondary: #1e293b;
-  --text-primary: #ffffff;
-  --text-secondary: #94a3b8;
-  --navbar-bg: #1e1e1e;
+  color-scheme: dark;
+  --navbar-bg: #15243b;
+  --page-bg: #101826;
+  --panel-bg: #1b2a40;
+  --panel-inset: #273a55;
+  --ink: #f2f6ff;
+  --muted-ink: #c1cfe3;
+  --edge: #5e7290;
+  --focus: #ffcf64;
+  --auth-overlay-start: rgba(16, 24, 38, 0.72);
+  --auth-overlay-end: rgba(16, 24, 38, 0.94);
+  --scene-blend: multiply;
+  --scene-tint: #535d76;
+  --action-bg: #2666ae;
+  --correct-bg: #225b42;
+  --incorrect-bg: #823d38;
+  --correct-ink: #a4e6bd;
+  --incorrect-ink: #ffb6af;
 }
 
 :root[data-theme='colorblind'] {
-  --bg-primary: #ffffff;
-  --bg-secondary: #e2e8f0;
-  --text-primary: #000000;
-  --text-secondary: #1a202c;
-  --navbar-bg: #003366;
+  --navbar-bg: #103555;
+  --page-bg: #f3f6fc;
+  --panel-bg: #ffffff;
+  --panel-inset: #e7f0fb;
+  --ink: #12233a;
+  --muted-ink: #384d67;
+  --edge: #627995;
+  --focus: #8a4900;
+  --auth-overlay-start: rgba(243, 246, 252, 0.58);
+  --auth-overlay-end: rgba(243, 246, 252, 0.96);
+  --scene-blend: screen;
+  --scene-tint: #aeb8c8;
+  --action-bg: #004781;
+  --correct-bg: #00569a;
+  --incorrect-bg: #894000;
+  --correct-ink: #004781;
+  --incorrect-ink: #7b3500;
 }
 
-/* Aplicación global al body */
-body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  transition: background-color 0.3s ease, color 0.3s ease;
-  margin: 0;
-  padding: 0;
+.site-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--page-bg);
+  color: var(--ink);
+}
+
+.site-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.site-main > :first-child {
+  flex-grow: 1;
+}
+
+.site-footer {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  background: var(--panel-bg);
+  border-top: 1px solid var(--edge);
+  color: var(--muted-ink);
+  font-size: 0.95rem;
+}
+
+.site-footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.125rem 1rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.site-footer-links > * {
+  position: relative;
+  padding-block: 0.5rem;
+}
+
+.site-footer-links a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.site-footer-links a:hover,
+.panel-link {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  color: inherit;
+}
+
+@media (min-width: 800px) {
+  .site-footer-links > :not(:first-child)::before {
+    content: '';
+    position: absolute;
+    inset: 30% auto 30% -0.5rem;
+    border-inline-start: 1px solid var(--edge);
+  }
+}
+
+@media (max-width: 599px) {
+  .site-footer-links {
+    flex-direction: column;
+  }
+}
+
+:root :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.site-shell header nav :focus-visible {
+  outline-color: #ffdc86;
 }

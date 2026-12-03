@@ -1,8 +1,10 @@
 import {
   ConflictException,
+  ForbiddenException,
   HttpException,
   HttpStatus,
   Injectable,
+  UnauthorizedException,
 } from '@nestjs/common';
 import { ResultSetHeader, RowDataPacket } from 'mysql2/promise';
 import { MysqlDatabaseService } from '../database/mysql-database.service';
@@ -10,17 +12,19 @@ import { hashWerkzeugPassword, verifyWerkzeugPassword } from './password-hash';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 
-interface UserRow extends RowDataPacket {
+export interface PublicUser {
   id_usuario: number;
   nombre: string;
   apellido: string;
   fecha_nacimiento: string;
   colegio: string;
   email: string;
-  password_hash: string;
+  role: 'admin' | 'user';
 }
 
-type PublicUser = Omit<UserRow, 'password_hash'>;
+interface UserRow extends RowDataPacket, Omit<PublicUser, 'role'> {
+  password_hash: string;
+}
 
 @Injectable()
 export class AuthService {
@@ -92,6 +96,67 @@ export class AuthService {
     };
   }
 
+  async getAccount(userId: number) {
+    const [user] = await this.database.rows<UserRow>(
+      `SELECT id_usuario, nombre, apellido,
+              DATE_FORMAT(fecha_nacimiento, '%Y-%m-%d') AS fecha_nacimiento,
+              colegio, email
+       FROM users WHERE id_usuario = ?`,
+      [userId],
+    );
+    if (!user) throw new UnauthorizedException({ error: 'La cuenta ya no está disponible' });
+    return { usuario: this.toPublicUser(user) };
+  }
+
+  async getAccountProgress(userId: number) {
+    await this.getAccount(userId);
+    const progreso = await this.database.rows(
+      `SELECT game_key, current_level, max_level, best_score, best_moves
+       FROM game_progress WHERE user_id = ?
+       ORDER BY updated_at DESC, game_key`,
+      [userId],
+    );
+    return { progreso };
+  }
+
+  async listUsers(userId: number, pageValue?: string, searchValue?: string) {
+    if (this.getRole(userId) !== 'admin') {
+      throw new ForbiddenException({ error: 'El panel requiere una cuenta administradora' });
+    }
+    await this.getAccount(userId);
+
+    const search = typeof searchValue === 'string' ? searchValue.trim().slice(0, 120) : '';
+    const page = Math.max(1, Math.min(1_000_000, Number.parseInt(pageValue ?? '', 10) || 1));
+    const pageSize = 10;
+    const term = `%${search.replace(/[!%_]/g, '!$&')}%`;
+    const condition = `WHERE CONCAT_WS(' ', nombre, apellido, email) LIKE ? ESCAPE '!'`;
+    const [[counts], users] = await Promise.all([
+      this.database.rows<RowDataPacket & { total: number; matched: number }>(
+        `SELECT (SELECT COUNT(*) FROM users) AS total, COUNT(*) AS matched
+         FROM users ${condition}`,
+        [term],
+      ),
+      this.database.rows<Pick<UserRow, 'id_usuario' | 'nombre' | 'apellido' | 'email'> & RowDataPacket>(
+        `SELECT id_usuario, nombre, apellido, email FROM users ${condition}
+         ORDER BY apellido, nombre, id_usuario LIMIT ? OFFSET ?`,
+        [term, pageSize, (page - 1) * pageSize],
+      ),
+    ]);
+
+    return {
+      usuarios: users.map((user) => ({ ...user, role: this.getRole(user.id_usuario) })),
+      total: counts.total,
+      coincidencias: counts.matched,
+      pagina: page,
+      porPagina: pageSize,
+    };
+  }
+
+  private getRole(userId: number): PublicUser['role'] {
+    const adminIds = process.env.ADMIN_USER_IDS?.split(',').map((id) => id.trim()) ?? [];
+    return adminIds.includes(String(userId)) ? 'admin' : 'user';
+  }
+
   private isCalendarDate(value: string): boolean {
     const [year, month, day] = value.split('-').map(Number);
     const parsed = new Date(Date.UTC(year, month - 1, day));
@@ -102,6 +167,6 @@ export class AuthService {
 
   private toPublicUser(user: UserRow): PublicUser {
     const { password_hash: _passwordHash, ...publicUser } = user;
-    return publicUser;
+    return { ...publicUser, role: this.getRole(user.id_usuario) };
   }
 }

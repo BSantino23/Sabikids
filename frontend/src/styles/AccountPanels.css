@@ -1,0 +1,363 @@
+.account-page {
+  padding: clamp(16px, 4vw, 48px) clamp(12px, 4vw, 36px);
+  background: linear-gradient(180deg, var(--panel-inset), var(--page-bg) 360px);
+}
+
+.account-content {
+  display: grid;
+  gap: clamp(14px, 2.5vw, 24px);
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.panel-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(16px, 4vw, 32px);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 24px;
+  color: #fff;
+  background: linear-gradient(112deg, #123875, #195ca4 65%, #145673);
+  box-shadow: 0 10px 24px rgb(14 44 90 / 0.18);
+}
+
+:root[data-theme='dark'] .panel-banner {
+  background: linear-gradient(112deg, #192e54, #224674 65%, #174654);
+}
+
+:root[data-theme='colorblind'] .panel-banner {
+  background: #103555;
+}
+
+.panel-banner-title,
+.panel-section-heading,
+.panel-profile,
+.progress-card-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.panel-banner h1 {
+  margin: 0;
+  font-size: clamp(1.55rem, 5.6vw, 2.5rem);
+  font-weight: 850;
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  overflow-wrap: anywhere;
+}
+
+.panel-banner-icon,
+.panel-symbol {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: 14px;
+}
+
+.panel-banner-icon {
+  width: clamp(42px, 8vw, 56px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  background: rgb(255 255 255 / 0.11);
+}
+
+.panel-banner .panel-banner-action {
+  min-height: 42px;
+  padding-inline: 16px;
+  border: 1px solid rgb(255 255 255 / 0.65);
+  border-radius: 12px;
+  color: #fff;
+  background: rgb(255 255 255 / 0.1);
+  font-weight: 750;
+  text-transform: none;
+}
+
+.panel-banner .panel-banner-action:hover {
+  background: rgb(255 255 255 / 0.22);
+}
+
+.panel-banner :focus-visible {
+  outline-color: #ffda85;
+}
+
+.user-panel-layout {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(14px, 2.5vw, 24px);
+}
+
+.account-page .panel-surface {
+  min-width: 0;
+  padding: clamp(14px, 2.8vw, 24px);
+  border-color: var(--edge);
+  border-radius: 20px;
+  background: var(--panel-bg);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.panel-surface h2 {
+  margin: 0;
+  font-size: clamp(1.1rem, 3.6vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1.22;
+}
+
+.panel-symbol {
+  width: 40px;
+  height: 40px;
+  background: var(--panel-inset);
+  color: var(--ink);
+}
+
+.panel-profile {
+  margin-top: 16px;
+}
+
+.panel-profile p {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.account-page .panel-avatar {
+  flex: none;
+  background: var(--panel-inset);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.panel-profile .panel-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+}
+
+.panel-profile-details {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--edge);
+}
+
+.panel-profile-details dt,
+.panel-state,
+.panel-account-identity span,
+.progress-card-stats dt {
+  color: var(--muted-ink);
+}
+
+.panel-profile-details dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.panel-profile-details svg {
+  font-size: 1rem;
+}
+
+.panel-profile-details dd {
+  margin: 2px 0 0;
+}
+
+.progress-grid,
+.panel-account-list {
+  padding: 0;
+  list-style: none;
+}
+
+.progress-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 256px), 1fr));
+  gap: 12px;
+  margin: 16px 0 0;
+}
+
+.progress-card {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--panel-inset) 35%, var(--panel-bg));
+}
+
+.progress-card-title h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.progress-card-title a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.progress-card-title img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.progress-card-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 76px), 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.progress-card-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: start;
+  gap: 3px;
+  min-width: 0;
+  padding: 8px;
+  border-radius: 9px;
+  background: var(--panel-bg);
+}
+
+.progress-card-stats dt {
+  font-size: 0.82rem;
+  line-height: 1.25;
+}
+
+.progress-card-stats dd {
+  margin: 0;
+  font-size: 1.17rem;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.account-directory {
+  display: grid;
+  gap: 16px;
+}
+
+.panel-directory-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.panel-count {
+  flex: none;
+  min-width: 36px;
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: var(--panel-inset);
+  color: var(--ink);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.panel-search button {
+  min-height: 44px;
+  border-radius: 10px;
+  font-weight: 750;
+  text-transform: none;
+}
+
+.panel-search input {
+  font-size: 1rem;
+}
+
+.panel-state {
+  margin: 10px 0 0;
+  font-size: 0.95rem;
+}
+
+.account-directory .panel-state {
+  margin: 0;
+}
+
+.panel-empty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 12px;
+  color: var(--muted-ink);
+  background: var(--panel-inset);
+}
+
+.panel-empty p,
+.panel-account-list {
+  margin: 0;
+}
+
+.panel-account-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 12px;
+  padding-block: 12px;
+  border-top: 1px solid var(--edge);
+  line-height: 1.35;
+}
+
+.panel-account-identity {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.panel-account-identity span {
+  font-size: 0.9rem;
+}
+
+.panel-account-row .panel-account-role {
+  justify-self: start;
+  font-weight: 650;
+}
+
+.panel-pagination ul {
+  justify-content: center;
+}
+
+@media (min-width: 760px) {
+  .user-panel-layout {
+    grid-template-columns: minmax(208px, 0.34fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .panel-banner {
+    border-radius: 18px;
+  }
+
+  .panel-search {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel-account-row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .panel-account-row .panel-account-role {
+    grid-column: 2;
+  }
+}

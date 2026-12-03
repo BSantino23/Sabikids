@@ -1,0 +1,244 @@
+.site-main > :is(.memory-page, .sums-page, .fractions-page, .geometry-page, .compare-page) {
+  height: auto;
+  min-height: calc(100svh - 64px);
+}
+
+.language-page .language-mobile-title {
+  display: none;
+}
+
+@media (max-width: 800px), (max-height: 480px) {
+  .site-main > :is(.math-page, .ingles-page, .naturales-page, .sociales-mundo, .language-page) {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: calc(100svh - 64px);
+    padding: 14px clamp(8px, 3vw, 24px) 24px;
+    overflow: visible;
+  }
+
+  :is(.math-header, .ingles-header, .naturales-header) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    min-height: 0;
+    max-width: 720px;
+    margin: 0 auto 20px;
+    padding: 0;
+  }
+
+  :is(.math-header .back-subjects-button, .ingles-back-button, .naturales-back-button) {
+    position: static !important;
+    align-self: flex-start;
+  }
+
+  :is(.math-title, .ingles-title, .naturales-title) {
+    font-size: clamp(1.9rem, 6vw, 2.5rem) !important;
+  }
+
+  :is(.math-subtitle, .ingles-subtitle, .naturales-subtitle) {
+    font-size: clamp(0.95rem, 3vw, 1.12rem) !important;
+  }
+
+  .math-map-wrapper {
+    flex: 1 0 auto;
+    width: 100%;
+    overflow: visible;
+  }
+
+  :is(.math-map-container, .ingles-map-wrapper, .naturales-map-wrapper, .language-map, .sociales-mapa) {
+    position: relative;
+    inset: auto;
+    display: block;
+    flex: none;
+    width: 100%;
+    max-width: 680px;
+    max-height: none;
+    margin: auto;
+    overflow: visible;
+  }
+
+  :is(.math-map-image, .ingles-map-image, .naturales-map-image, .language-map-image, .tablero-sociales) {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+  }
+
+  .sociales-mapa .tablero-sociales {
+    position: static;
+    transform: none;
+  }
+
+  .site-main :is(.math-games-layer, .ingles-games-layer, .naturales-games-layer, .language-levels-layer, .sociales-juegos)
+    > button {
+    position: absolute;
+    top: var(--spot-y);
+    left: var(--spot-x);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    width: min(27%, 132px);
+    min-height: 44px;
+    padding: 5px;
+    background: var(--panel-bg);
+    border: 1px solid var(--edge);
+    border-radius: 13px;
+    text-align: center;
+    box-shadow: 0 3px 0 rgb(15 45 93 / 0.25), 0 5px 10px rgb(15 45 93 / 0.22);
+  }
+
+  .site-main :is(.math-games-layer, .ingles-games-layer, .naturales-games-layer, .language-levels-layer, .sociales-juegos)
+    > button:is(:hover, :active) {
+    transform: translate(-50%, -50%);
+  }
+
+  :is(.math-games-layer, .ingles-games-layer, .naturales-games-layer, .sociales-juegos)
+    > button > img {
+    display: none;
+  }
+
+  .site-main :is(.math-games-layer, .ingles-games-layer, .naturales-games-layer, .language-levels-layer, .sociales-juegos)
+    > button > :is(.game-spot-title, .ingles-station-label, .naturales-station-label, .language-level-title, .sociales-juego-nombre) {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent !important;
+    color: var(--ink);
+    white-space: normal;
+    font-size: clamp(0.72rem, 3.1vw, 0.9rem) !important;
+    font-weight: 800 !important;
+    line-height: 1.14;
+    overflow-wrap: anywhere;
+  }
+
+  .language-map-wrapper {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    max-width: 680px;
+    margin-inline: auto;
+  }
+
+  .language-map-image {
+    border-radius: 16px;
+  }
+
+  .language-page .language-back-button {
+    position: static !important;
+    align-self: flex-start;
+    margin-bottom: 12px;
+  }
+
+  .language-page .language-mobile-title {
+    display: block;
+    margin: 0 0 12px;
+    color: var(--ink);
+    text-align: center;
+    font-weight: 900;
+  }
+
+  .language-levels-layer .language-level.locked {
+    opacity: 1;
+    filter: none;
+    background: var(--panel-inset);
+    border-style: dashed;
+  }
+
+  .language-levels-layer button > .language-level-number {
+    position: absolute;
+    top: -8px;
+    right: -4px;
+    width: 21px;
+    height: 21px;
+    margin: 0;
+    border-width: 1px;
+    box-shadow: none;
+    font-size: 0.75rem !important;
+  }
+
+  .language-levels-layer .language-level-number svg {
+    font-size: 0.85rem;
+  }
+
+  .language-levels-layer .language-level-coming-soon {
+    display: none;
+  }
+
+  .sociales-mundo .sociales-titulo {
+    position: relative;
+    inset: auto;
+    transform: none;
+    width: 100%;
+    margin: 12px auto 20px;
+  }
+
+  .sociales-titulo h1 {
+    font-size: clamp(1.9rem, 6vw, 2.5rem);
+  }
+
+  .sociales-titulo p {
+    font-size: clamp(0.95rem, 3vw, 1.12rem);
+  }
+
+  .sociales-mundo .sociales-volver-btn {
+    position: static;
+    align-self: flex-start;
+    z-index: 11;
+  }
+
+  .memotest-spot { --spot-x: 18%; --spot-y: 23%; }
+  .calculo-spot { --spot-x: 80%; --spot-y: 34%; }
+  .geometria-spot { --spot-x: 50%; --spot-y: 48%; }
+  .fracciones-spot { --spot-x: 20%; --spot-y: 74%; }
+  .comparacion-spot { --spot-x: 80%; --spot-y: 76%; }
+
+  .ingles-station-vocabulario { --spot-x: 50%; --spot-y: 31%; }
+  .ingles-station-animales { --spot-x: 19%; --spot-y: 48%; }
+  .ingles-station-colores { --spot-x: 34%; --spot-y: 81%; }
+  .ingles-station-rutinas { --spot-x: 65%; --spot-y: 87%; }
+  .ingles-station-deportes { --spot-x: 80%; --spot-y: 53%; }
+
+  .naturales-station-habitats { --spot-x: 22%; --spot-y: 31%; }
+  .naturales-station-que-comen { --spot-x: 50%; --spot-y: 40%; }
+  .naturales-station-plato { --spot-x: 79%; --spot-y: 41%; }
+  .naturales-station-sentidos { --spot-x: 31%; --spot-y: 73%; }
+  .naturales-station-ciclo { --spot-x: 72%; --spot-y: 77%; }
+
+  .language-level.level-1 { --spot-x: 36%; --spot-y: 87%; }
+  .language-level.level-2 { --spot-x: 35%; --spot-y: 51%; }
+  .language-level.level-3 { --spot-x: 66%; --spot-y: 56%; }
+  .language-level.level-4 { --spot-x: 35%; --spot-y: 15%; }
+  .language-level.level-5 { --spot-x: 68%; --spot-y: 20%; }
+
+  .sociales-juego.juego-1 { --spot-x: 17%; --spot-y: 26%; }
+  .sociales-juego.juego-2 { --spot-x: 48%; --spot-y: 30%; }
+  .sociales-juego.juego-3 { --spot-x: 80%; --spot-y: 30%; }
+}
+
+@media (max-width: 430px) {
+  .site-main .home-container .subject-card {
+    width: calc((100% - 12px) / 2);
+    min-width: 0;
+  }
+
+  .site-main .home-container .subjects-flex-container {
+    gap: 12px;
+  }
+
+  .site-main .home-container .subject-card-content {
+    padding-inline: 8px;
+  }
+
+  .crossword-difficulties {
+    flex-wrap: wrap;
+  }
+
+  .word-search-page .word-search-cell {
+    font-size: clamp(0.64rem, 2.6vw, 0.8rem);
+  }
+}

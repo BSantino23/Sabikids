@@ -31,7 +31,7 @@ Ejemplo:
 
 ```graphql
 query {
-  gameProgress(userId: 1, gameKey: "sumas-restas") {
+  gameProgress(userId: 1, gameKey: "sumas_restas") {
     user_id
     game_key
     current_level
@@ -53,7 +53,7 @@ El campo `moves` es opcional para admitir juegos como Piano Mágico, que no lo e
 
 ## Instalación y ejecución
 
-Requisitos: Node.js 22.6 o superior, npm y acceso a la base MySQL del proyecto.
+Requisitos: Node.js 22.12 o superior, npm y acceso a la base MySQL del proyecto.
 
 1. En `backend/`, instala las dependencias:
 
@@ -100,6 +100,13 @@ npm run start
 ```
 
 La API REST, GraphQL y el frontend quedan disponibles en `http://localhost:5000`, `http://localhost:5000/graphql` y la dirección que indique Vite, respectivamente.
+
+## Paneles de cuenta
+
+- `/mi-cuenta` muestra el perfil y el progreso registrado en MySQL.
+- `/admin` permite consultar las cuentas registradas y buscar por nombre, apellido o correo. Para habilitar el acceso, agregá los `id_usuario` de las cuentas administradoras a `ADMIN_USER_IDS` en `backend/.env`, separados por comas, y reiniciá la API.
+
+La sesión dura hasta 12 horas y se guarda en memoria en la API. Al reiniciar el servidor hay que volver a iniciar sesión. En desarrollo Vite reenvía `/api` al backend. En producción, serví el frontend y el proxy de `/api` bajo el mismo origen HTTPS.
 
 ## Pruebas
 

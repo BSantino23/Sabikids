@@ -37,20 +37,13 @@ export default function Sociales() {
   };
 
   return (
-    <main className="sociales-mundo">
+    <div className="sociales-mundo">
 
       {/* FONDO */}
       <img
         src="/juegos/Sociales/fondo-sociales.png"
         alt=""
         className="fondo-sociales"
-      />
-
-      {/* TABLERO */}
-      <img
-        src="/juegos/Sociales/tablero-sociales.png"
-        alt=""
-        className="tablero-sociales"
       />
 
       {/* VOLVER A MATERIAS */}
@@ -69,30 +62,28 @@ export default function Sociales() {
         <p>Explorá, aprendé y divertite</p>
       </header>
 
-      {/* JUEGOS */}
-      <section className="sociales-juegos">
+      <div className="sociales-mapa">
+        <img
+          src="/juegos/Sociales/tablero-sociales.png"
+          alt=""
+          className="tablero-sociales"
+        />
+        <section className="sociales-juegos" aria-label="Juegos de Ciencias Sociales">
+          {juegos.map((juego) => (
+            <button
+              key={juego.id}
+              type="button"
+              className={`sociales-juego ${juego.clase}`}
+              onClick={() => entrarAlJuego(juego)}
+              aria-label={`Abrir ${juego.nombre}`}
+            >
+              <img src={juego.imagen} alt="" />
+              <span className="sociales-juego-nombre">{juego.nombre}</span>
+            </button>
+          ))}
+        </section>
+      </div>
 
-        {juegos.map((juego) => (
-          <button
-            key={juego.id}
-            type="button"
-            className={`sociales-juego ${juego.clase}`}
-            onClick={() => entrarAlJuego(juego)}
-            aria-label={`Abrir ${juego.nombre}`}
-          >
-            <img
-              src={juego.imagen}
-              alt={juego.nombre}
-            />
-
-            <span className="sociales-juego-nombre">
-              {juego.nombre}
-            </span>
-          </button>
-        ))}
-
-      </section>
-
-    </main>
+    </div>
   );
 }

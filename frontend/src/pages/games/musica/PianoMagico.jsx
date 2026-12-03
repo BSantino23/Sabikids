@@ -6,6 +6,7 @@ import StarIcon from '@mui/icons-material/Star';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../../context/AuthContext';
 
 import '../../../styles/musica/PianoMagico.css';
 
@@ -19,6 +20,7 @@ const NOTAS = [
 
 export default function PianoMagico() {
   const navigate = useNavigate();
+  const { usuario } = useAuth();
   const [secuencia, setSecuencia] = useState([]);
   const [pasoUsuario, setPasoUsuario] = useState(0);
   const [estadoJuego, setEstadoJuego] = useState('inicio'); 
@@ -29,44 +31,31 @@ export default function PianoMagico() {
   const [teclaIluminada, setTeclaIluminada] = useState(null);
   const [festejo, setFestejo] = useState(false);
 
-  const obtenerUserIdActual = () => {
-    const idDirecto = localStorage.getItem('userId') || localStorage.getItem('id');
-    if (idDirecto) return Number(idDirecto);
-
-    const userObj = localStorage.getItem('user');
-    if (userObj) {
-      try {
-        const parsed = JSON.parse(userObj);
-        return parsed.id || parsed.user_id || 1;
-      } catch (e) {
-        return 1;
-      }
-    }
-    return 1; 
-  };
-
-  const userId = obtenerUserIdActual();
+  const userId = usuario?.id_usuario;
+  const recordKey = `record_piano_${userId ?? 'invitado'}`;
 
   useEffect(() => {
+    const controller = new AbortController();
     const obtenerProgresoUsuario = async () => {
+      const localRecord = Number(localStorage.getItem(recordKey)) || 0;
+      setMaxPuntaje(localRecord);
+      if (!userId) return;
       try {
-        const response = await fetch(`http://localhost:5000/api/progress/${userId}/piano-magico`);
+        const response = await fetch(`/api/progress/${userId}/piano-magico`, { signal: controller.signal });
         if (response.ok) {
           const data = await response.json();
-          const puntajeGuardado = data.score !== undefined ? data.score : (data.max_score || data.puntaje || 0);
-          setMaxPuntaje(puntajeGuardado);
-        } else {
-          const localRecord = localStorage.getItem(`record_piano_${userId}`);
-          if (localRecord) setMaxPuntaje(Number(localRecord));
+          if (!controller.signal.aborted) {
+            setMaxPuntaje((record) => Math.max(record, data.best_score ?? 0));
+          }
         }
-      } catch (error) {
-        const localRecord = localStorage.getItem(`record_piano_${userId}`);
-        if (localRecord) setMaxPuntaje(Number(localRecord));
+      } catch {
+        // El récord local sigue disponible si falla la conexión.
       }
     };
 
     obtenerProgresoUsuario();
-  }, [userId]);
+    return () => controller.abort();
+  }, [userId, recordKey]);
 
   const reproducirSonido = (freq) => {
     try {
@@ -93,20 +82,21 @@ export default function PianoMagico() {
   const guardarProgresoEnBackend = async (scoreFinal, nivelFinal) => {
     if (scoreFinal > maxPuntaje) {
       setMaxPuntaje(scoreFinal);
-      localStorage.setItem(`record_piano_${userId}`, scoreFinal);
+      localStorage.setItem(recordKey, scoreFinal);
     }
+    if (!userId) return;
 
     try {
-      await fetch('http://localhost:5000/api/progress', {
+      await fetch('/api/progress', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          user_id: Number(userId),
+          user_id: userId,
           game_key: 'piano-magico',
           score: scoreFinal,
-          level: nivelFinal
+          level: Math.min(nivelFinal, 4),
         }),
       });
     } catch (error) {
@@ -172,7 +162,7 @@ export default function PianoMagico() {
         setFestejo(true);
         setMensaje('Nivel superado con éxito. Incrementando velocidad...');
 
-        guardarProgresoEnBackend(nuevoPuntaje, nuevoNivel);
+        guardarProgresoEnBackend(nuevoPuntaje, nivel);
         
         setTimeout(() => {
           siguienteNivel(secuencia, nuevoNivel);

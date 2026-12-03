@@ -41,7 +41,7 @@ export default function Register() {
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/auth/register',
+        '/api/auth/register',
         {
           method: 'POST',
 
@@ -93,7 +93,7 @@ export default function Register() {
   return (
     <Box
       sx={{
-        minHeight: 'calc(100vh - 64px)',
+        flex: 1,
 
         display: 'flex',
 
@@ -101,12 +101,12 @@ export default function Register() {
 
         alignItems: 'center',
 
-        p: 3,
+        p: { xs: 2, sm: 3 },
 
         backgroundImage: `
           linear-gradient(
-            rgba(25, 118, 210, 0.12),
-            rgba(255, 255, 255, 0.85)
+            var(--auth-overlay-start),
+            var(--auth-overlay-end)
           ),
           url('/inicio/fondo-register.png')
         `,
@@ -127,12 +127,11 @@ export default function Register() {
 
           maxWidth: 520,
 
-          p: 4,
+          p: { xs: 2.5, sm: 4 },
 
           borderRadius: 4,
 
-          backgroundColor:
-            'rgba(255, 255, 255, 0.95)'
+          backgroundColor: 'background.paper'
         }}
       >
 
@@ -200,7 +199,8 @@ export default function Register() {
             sx={{
               display: 'flex',
 
-              gap: 2
+              flexDirection: { xs: 'column', sm: 'row' },
+              gap: { xs: 0, sm: 2 }
             }}
           >
 
@@ -404,6 +404,8 @@ export default function Register() {
         <Box
           sx={{
             display: 'flex',
+
+            flexWrap: 'wrap',
 
             justifyContent: 'center',
 

@@ -106,9 +106,10 @@ export default function PoliticaCookies() {
             variant="body1"
             paragraph
           >
-            Actualmente, algunas preferencias pueden
-            almacenarse mediante el almacenamiento local
-            del navegador.
+            El modo de visualización se guarda en el almacenamiento
+            local del navegador. Al iniciar sesión, Sabikids usa una
+            cookie propia para mantener la sesión activa hasta que la
+            cierres o expire.
           </Typography>
 
 

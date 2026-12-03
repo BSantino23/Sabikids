@@ -1,12 +1,15 @@
-import React from 'react';
+import React, { useLayoutEffect } from 'react';
 
 import {
   BrowserRouter as Router,
   Routes,
-  Route
+  Route,
+  useLocation
 } from 'react-router-dom';
 
 import { CustomThemeProvider } from './context/ThemeContext';
+import { AuthProvider } from './context/AuthContext';
+import AccountPanel from './pages/AccountPanels';
 
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -53,16 +56,19 @@ import RutinasIngles from './pages/games/ingles/RutinasIngles';
 import CrucigramaSocial from './pages/games/Sociales/CrucigramaSocial';
 import Banderas from './pages/games/Sociales/Banderas';
 import DondePertenece from './pages/games/Sociales/DondePertenece';
+import './styles/App.css';
+import './styles/Responsive.css';
+import './styles/GameThemes.css';
 
-
-export default function App() {
+function SiteLayout() {
+  const { pathname } = useLocation();
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
   return (
-    <CustomThemeProvider>
-
-      <Router>
-
-        <Navbar />
-
+    <>
+      <Navbar />
+      <main className="site-main">
         <Routes>
 
           {/* PRINCIPALES */}
@@ -87,6 +93,8 @@ export default function App() {
             element={<Games />}
           />
 
+          <Route path="/mi-cuenta" element={<AccountPanel />} />
+          <Route path="/admin" element={<AccountPanel admin />} />
 
           {/* PÁGINAS LEGALES */}
 
@@ -259,11 +267,20 @@ export default function App() {
           />
 
         </Routes>
+      </main>
+      <Footer />
+    </>
+  );
+}
 
-        <Footer />
-
+export default function App() {
+  return (
+    <CustomThemeProvider>
+      <Router>
+        <AuthProvider>
+          <SiteLayout />
+        </AuthProvider>
       </Router>
-
     </CustomThemeProvider>
   );
 }
