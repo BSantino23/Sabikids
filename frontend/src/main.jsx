@@ -1,12 +1,19 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-
+import { StrictMode, useEffect } from 'react';
+import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 
-ReactDOM.createRoot(
-  document.getElementById('root')
-).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+function Startup({ onMounted }) {
+  useEffect(onMounted, [onMounted]);
+  return <App />;
+}
+
+export function mountApp({ onMounted, onError }) {
+  const root = createRoot(document.getElementById('root'), {
+    onUncaughtError: onError,
+  });
+  root.render(
+    <StrictMode>
+      <Startup onMounted={onMounted} />
+    </StrictMode>,
+  );
+}

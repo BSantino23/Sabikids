@@ -222,7 +222,7 @@ export default function Banderas() {
 
       </div>
 
-      <main className="bandera-contenido">
+      <div className="bandera-contenido">
 
         <section className="juego-banderas">
 
@@ -420,7 +420,7 @@ export default function Banderas() {
 
         </aside>
 
-      </main>
+      </div>
 
       {completado && (
 

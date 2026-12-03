@@ -1,199 +1,64 @@
-import React, { useState } from 'react';
-import {
-  Box,
-  TextField,
-  Button,
-  Typography,
-  Paper,
-  Alert
-} from '@mui/material';
-
-import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { Alert, Box, Button, Paper, Stack, TextField, Typography } from '@mui/material';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 export default function Login() {
+  const { login } = useAuth();
   const navigate = useNavigate();
-
+  const { state } = useLocation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-
   const [error, setError] = useState('');
-  const [mensaje, setMensaje] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleLogin = async (e) => {
-    e.preventDefault();
-
+  const handleLogin = async (event) => {
+    event.preventDefault();
     setError('');
-    setMensaje('');
-
+    setSubmitting(true);
     try {
-      const response = await fetch('http://localhost:5000/api/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          email,
-          password
-        })
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        setError(data.error || 'No se pudo iniciar sesión');
-        return;
-      }
-
-      console.log('Usuario:', data.usuario);
-
-      // Guardar usuario
-      localStorage.setItem(
-        'usuario',
-        JSON.stringify(data.usuario)
-      );
-
-      // Avisar al Navbar que el usuario inició sesión
-      window.dispatchEvent(new Event('usuarioActualizado'));
-
-      setMensaje(data.mensaje);
-
-      // Ir a la página principal
-      setTimeout(() => {
-        navigate('/');
-      }, 500);
-
+      await login(email, password);
+      navigate(state?.from ?? '/mi-cuenta', { replace: true });
     } catch (error) {
-      setError('No se pudo conectar con el servidor');
+      setError(error.message || 'No se pudo iniciar sesión');
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
-    <Box
-      sx={{
-        minHeight: 'calc(100vh - 64px)',
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        p: 3,
-
-        backgroundImage: `
-          linear-gradient(
-            rgba(25, 118, 210, 0.12),
-            rgba(255, 255, 255, 0.85)
-          ),
-          url('/inicio/fondo-login.png')
-        `,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat'
-      }}
-    >
-      <Paper
-        elevation={6}
-        sx={{
-          width: '100%',
-          maxWidth: 420,
-          p: 4,
-          borderRadius: 4,
-          backgroundColor: 'rgba(255, 255, 255, 0.95)',
-          backdropFilter: 'blur(6px)'
-        }}
-      >
-        <Typography
-          variant="h4"
-          align="center"
-          fontWeight="bold"
-          gutterBottom
-        >
-          Iniciar sesión
-        </Typography>
-
-        <Typography
-          variant="body2"
-          align="center"
-          color="text.secondary"
-          sx={{ mb: 3 }}
-        >
-          Ingresá a tu cuenta de Sabikids
-        </Typography>
-
-        {mensaje && (
-          <Alert severity="success" sx={{ mb: 2 }}>
-            {mensaje}
-          </Alert>
-        )}
-
-        {error && (
-          <Alert severity="error" sx={{ mb: 2 }}>
-            {error}
-          </Alert>
-        )}
-
-        <Box
-          component="form"
-          onSubmit={handleLogin}
-        >
+    <Box sx={{
+      flex: 1, display: 'grid', placeItems: 'center', p: { xs: 2, sm: 3 },
+      backgroundImage: "linear-gradient(var(--auth-overlay-start), var(--auth-overlay-end)), url('/inicio/fondo-login.png')",
+      backgroundSize: 'cover', backgroundPosition: 'center',
+    }}>
+      <Paper elevation={6} sx={{ width: '100%', maxWidth: 420, p: { xs: 2.5, sm: 4 }, borderRadius: 4 }}>
+        <Stack component="form" onSubmit={handleLogin} spacing={2}>
+          <Typography component="h1" variant="h4" align="center" fontWeight="bold">Iniciar sesión</Typography>
+          {error && <Alert severity="error">{error}</Alert>}
           <TextField
-            fullWidth
             label="Correo electrónico"
             type="email"
+            autoComplete="username"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            margin="normal"
+            onChange={(event) => setEmail(event.target.value)}
             required
           />
-
           <TextField
-            fullWidth
             label="Contraseña"
             type="password"
+            autoComplete="current-password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            margin="normal"
+            onChange={(event) => setPassword(event.target.value)}
             required
           />
-
-          <Button
-            type="submit"
-            fullWidth
-            variant="contained"
-            sx={{
-              mt: 3,
-              py: 1.2,
-              borderRadius: 2,
-              fontWeight: 'bold'
-            }}
-          >
-            Iniciar sesión
+          <Button type="submit" variant="contained" disabled={submitting}>
+            {submitting ? 'Ingresando…' : 'Iniciar sesión'}
           </Button>
-        </Box>
-
-        <Box
-          sx={{
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            mt: 3
-          }}
-        >
-          <Typography variant="body2">
-            ¿No tenés una cuenta?
+          <Typography variant="body2" align="center">
+            ¿No tenés una cuenta? <Link className="panel-link" to="/register">Registrate</Link>
           </Typography>
-
-          <Button
-            variant="text"
-            onClick={() => navigate('/register')}
-            sx={{
-              ml: 0.5,
-              p: 0,
-              minWidth: 'auto',
-              textTransform: 'none',
-              fontWeight: 'bold'
-            }}
-          >
-            Registrate
-          </Button>
-        </Box>
+        </Stack>
       </Paper>
     </Box>
   );

@@ -18,10 +18,10 @@ import ReplayIcon from '@mui/icons-material/Replay';
 
 import { useNavigate } from 'react-router-dom';
 
+import { useAuth } from '../../../context/AuthContext';
 import '../../../styles/matematica/FraccionesVisuales.css';
 
 
-const API_URL = 'http://localhost:5000';
 const GAME_KEY = 'fracciones_visuales';
 const QUESTIONS_PER_GAME = 10;
 
@@ -429,24 +429,7 @@ export default function FraccionesVisuales() {
     useRef(false);
 
 
-  const getLoggedUser = () => {
-    const storedUser =
-      localStorage.getItem(
-        'usuario'
-      );
-
-    if (!storedUser) {
-      return null;
-    }
-
-    try {
-      return JSON.parse(
-        storedUser
-      );
-    } catch {
-      return null;
-    }
-  };
+  const { usuario: user, loading: loadingSession } = useAuth();
 
 
   const startGame = (
@@ -478,12 +461,13 @@ export default function FraccionesVisuales() {
 
 
   useEffect(() => {
+    if (loadingSession) return;
+    const controller = new AbortController();
+    setLoadingProgress(true);
+    setProgressError('');
+
     const loadProgress =
       async () => {
-        const user =
-          getLoggedUser();
-
-
         if (!user) {
           setProgressError(
             'Iniciá sesión para guardar tu progreso.'
@@ -500,12 +484,15 @@ export default function FraccionesVisuales() {
         try {
           const response =
             await fetch(
-              `${API_URL}/api/progress/${user.id_usuario}/${GAME_KEY}`
+              `/api/progress/${user.id_usuario}/${GAME_KEY}`,
+              { signal: controller.signal }
             );
 
 
           const data =
             await response.json();
+
+          if (controller.signal.aborted) return;
 
 
           if (!response.ok) {
@@ -543,21 +530,21 @@ export default function FraccionesVisuales() {
 
 
         } catch (error) {
+          if (controller.signal.aborted) return;
           setProgressError(
             error.message
           );
 
 
         } finally {
-          setLoadingProgress(
-            false
-          );
+          if (!controller.signal.aborted) setLoadingProgress(false);
         }
       };
 
 
     loadProgress();
-  }, []);
+    return () => controller.abort();
+  }, [loadingSession, user]);
 
 
   useEffect(() => {
@@ -582,10 +569,6 @@ export default function FraccionesVisuales() {
 
   const saveProgress =
     async () => {
-      const user =
-        getLoggedUser();
-
-
       if (!user) {
         return;
       }
@@ -594,7 +577,7 @@ export default function FraccionesVisuales() {
       try {
         const response =
           await fetch(
-            `${API_URL}/api/progress`,
+            '/api/progress',
             {
               method:
                 'POST',

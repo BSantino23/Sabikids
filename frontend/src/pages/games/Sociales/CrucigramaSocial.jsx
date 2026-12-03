@@ -421,7 +421,7 @@ export default function CrucigramaSocial() {
 
       </div>
 
-      <main className="crucigrama-contenido">
+      <div className="crucigrama-contenido">
 
         <section className="tablero-seccion">
 
@@ -629,7 +629,7 @@ export default function CrucigramaSocial() {
 
         </aside>
 
-      </main>
+      </div>
 
       {completado && (
 

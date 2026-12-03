@@ -247,7 +247,7 @@ export default function DondePertenece() {
 
       </div>
 
-      <main className="dp-contenido">
+      <div className="dp-contenido">
 
         <section className="dp-juego">
 
@@ -447,7 +447,7 @@ export default function DondePertenece() {
 
         </aside>
 
-      </main>
+      </div>
 
       {finalizado && (
 

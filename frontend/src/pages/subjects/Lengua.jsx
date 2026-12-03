@@ -82,18 +82,6 @@ export default function Lengua() {
       <Box className="language-map-wrapper">
 
         {/* =========================
-            IMAGEN DEL MAPA
-        ========================= */}
-
-        <Box
-          component="img"
-          src="/juegos/lengua/mapa-lengua.png"
-          alt="Mapa de juegos de Lengua"
-          className="language-map-image"
-        />
-
-
-        {/* =========================
             VOLVER
         ========================= */}
 
@@ -106,64 +94,46 @@ export default function Lengua() {
           Volver a otras materias
         </Button>
 
+        <Typography component="h1" variant="h4" className="language-mobile-title">
+          Lengua
+        </Typography>
 
         {/* =========================
             NIVELES
         ========================= */}
 
-        <Box className="language-levels-layer">
-
-          {levels.map((level) => (
-
-            <Box
-              key={level.number}
-              component="button"
-              type="button"
-              className={`
-                language-level
-                ${level.className}
-                ${!level.unlocked ? 'locked' : ''}
-              `}
-              onClick={() => handleLevelClick(level)}
-              aria-label={level.name}
-            >
-
-              <Box className="language-level-number">
-
-                {level.completed ? (
-                  <CheckIcon />
-                ) : !level.unlocked ? (
-                  <LockIcon />
-                ) : (
-                  level.number
-                )}
-
-              </Box>
-
-
-              <Typography
-                component="span"
-                className="language-level-title"
+        <Box className="language-map">
+          <Box
+            component="img"
+            src="/juegos/lengua/mapa-lengua.png"
+            alt="Mapa de juegos de Lengua"
+            className="language-map-image"
+          />
+          <Box className="language-levels-layer">
+            {levels.map((level) => (
+              <Box
+                key={level.number}
+                component="button"
+                type="button"
+                className={`language-level ${level.className}${level.unlocked ? '' : ' locked'}`}
+                onClick={() => handleLevelClick(level)}
+                aria-label={level.unlocked ? level.name : `${level.name}, próximamente`}
+                aria-disabled={!level.unlocked}
               >
-                {level.name}
-              </Typography>
-
-
-              {!level.unlocked && (
-
-                <Typography
-                  component="span"
-                  className="language-level-coming-soon"
-                >
-                  Próximamente
+                <Box className="language-level-number">
+                  {level.completed ? <CheckIcon /> : !level.unlocked ? <LockIcon /> : level.number}
+                </Box>
+                <Typography component="span" className="language-level-title">
+                  {level.name}
                 </Typography>
-
-              )}
-
-            </Box>
-
-          ))}
-
+                {!level.unlocked && (
+                  <Typography component="span" className="language-level-coming-soon">
+                    Próximamente
+                  </Typography>
+                )}
+              </Box>
+            ))}
+          </Box>
         </Box>
 
       </Box>

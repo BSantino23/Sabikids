@@ -288,6 +288,7 @@
 ========================================================= */
 
 .crossword-board-panel {
+  overflow-x: auto;
   min-width: 0;
 
   padding:
@@ -601,9 +602,6 @@
 .crossword-board {
   width:
     max-content;
-
-  max-width:
-    100%;
 
   margin:
     0 auto;
@@ -1614,12 +1612,6 @@
 
     padding:
       12px;
-  }
-
-
-  .crossword-board-panel {
-    overflow-x:
-      auto;
   }
 
 

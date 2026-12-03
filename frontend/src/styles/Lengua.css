@@ -41,6 +41,10 @@
 }
 
 
+.language-map {
+  position: relative;
+}
+
 .language-map-image {
   display: block;
 

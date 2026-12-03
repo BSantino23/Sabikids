@@ -1,0 +1,254 @@
+/* Los mapas, banderas y muestras de color conservan sus colores originales. */
+:root:is([data-theme='dark'], [data-theme='colorblind']) :is(
+  .games-page, .math-page, .naturales-page, .ingles-page, .music-page, .piano-page,
+  .memory-page, .sums-page, .fractions-page, .geometry-page, .compare-page,
+  .word-search-page, .crossword-page, .english-game-page,
+  .food-game-page, .habitats-page, .eat-game-page, .senses-page, .water-game-page
+) {
+  background-color: var(--scene-tint);
+  background-blend-mode: var(--scene-blend);
+}
+
+:root:is([data-theme='dark'], [data-theme='colorblind']) :is(
+  .language-page, .banderas-page, .crucigrama-page, .donde-pertenece-page
+) {
+  background: var(--page-bg);
+  color: var(--ink);
+}
+
+:root[data-theme='dark'] .fondo-sociales {
+  filter: brightness(0.42);
+}
+
+:root[data-theme='colorblind'] .fondo-sociales {
+  opacity: 0.4;
+}
+
+:root[data-theme='colorblind'] .sociales-mundo {
+  background: var(--page-bg);
+}
+
+:root:is([data-theme='dark'], [data-theme='colorblind']) :is(
+  .games-title, .games-subtitle, .island-title, .math-title, .math-subtitle,
+  .naturales-title, .naturales-subtitle, .ingles-title, .ingles-subtitle,
+  .sociales-titulo h1, .sociales-titulo p, .music-title, .music-subtitle, .piano-title,
+  .memory-title, .memory-instructions, .sums-title, .sums-subtitle,
+  .fractions-title, .fractions-subtitle, .geometry-title, .geometry-subtitle,
+  .compare-title, .compare-subtitle, .crossword-title, .crossword-subtitle,
+  .english-game-title, .english-game-subtitle, .food-game-title, .food-game-subtitle,
+  .habitats-title, .habitats-subtitle, .eat-game-title, .eat-game-subtitle,
+  .senses-title, .senses-subtitle, .water-game-title, .water-game-subtitle
+) {
+  color: var(--ink) !important;
+  text-shadow: 0 1px 4px var(--page-bg), 0 0 12px var(--page-bg);
+}
+
+:root:is([data-theme='dark'], [data-theme='colorblind']) :is(
+  .game-spot-title, .naturales-station-label, .ingles-station-label,
+  .sociales-juego-nombre, .language-level-title, .music-memotest-spot,
+  .level-control, .info-pill, .progress-warning, .memory-loading, .memory-card-back, .win-message,
+  .sums-level-control, .sums-pill, .sums-login-warning, .sums-question-card, .sums-finished, .sums-loading,
+  .fractions-level-control, .fractions-pill, .fractions-login-warning, .fractions-question-card, .fractions-finished, .fractions-loading,
+  .geometry-level-control, .geometry-pill, .geometry-login-warning, .geometry-question-card, .geometry-finished, .geometry-loading,
+  .compare-level-control, .compare-pill, .compare-login-warning, .compare-question-card, .compare-finished, .compare-loading,
+  .piano-game-container, .word-search-heading, .word-search-score, .word-search-rule-card,
+  .word-search-grid, .word-search-side-panel, .level-complete-card,
+  .crossword-difficulties, .crossword-learning-box, .crossword-board-panel, .crossword-clues-panel, .crossword-complete-card,
+  .english-game-card, .food-game-card, .habitats-card, .eat-game-card, .senses-card, .water-game-card,
+  .selector-niveles, .juego-banderas, .info-banderas, .tablero-seccion, .pistas-seccion, .victoria,
+  .dp-niveles, .dp-juego, .dp-info, .dp-victoria
+) {
+  background: var(--panel-bg) !important;
+  color: var(--ink) !important;
+  border-color: var(--edge) !important;
+  text-shadow: none;
+}
+
+:root:is([data-theme='dark'], [data-theme='colorblind']) :is(
+  .level-select, .sums-level-select, .fractions-level-select, .geometry-level-select, .compare-level-select,
+  .compare-value-card, .geometry-detail, .difficulty-select option,
+  .word-search-cell, .word-search-word, .word-search-message, .level-complete-unlocked,
+  .crossword-learning-rule, .crossword-letter-cell, .crossword-clue, .crossword-message, .crossword-complete-learning,
+  .english-question-box, .english-icon-circle, .english-clue,
+  .food-item-box, .habitats-question-box, .habitats-icon-circle, .habitats-clue,
+  .eat-question-box, .eat-icon-circle, .eat-clue, .senses-question-box, .senses-icon-circle, .senses-clue,
+  .water-question-box, .water-icon-circle, .water-clue,
+  .volver-btn, .dp-volver, .bandera-marco, .opcion, .opcion-icono, .ayuda-banderas, .ayuda-box,
+  .dato, .celda, .pista, .mensaje-ayuda, .dp-instruccion, .dp-imagen-container,
+  .dp-opcion, .dp-opcion-numero, .dp-pasos > div, .dp-recordatorio, .dp-resultado
+) {
+  background: var(--panel-inset) !important;
+  color: var(--ink) !important;
+  border-color: var(--edge) !important;
+}
+
+:root:is([data-theme='dark'], [data-theme='colorblind']) :is(
+  .level-label, .progress-warning-text, .win-title, .piano-message, .sums-level-label, .sums-question-number,
+  .sums-level-description, .sums-operation, .sums-question-text, .fractions-level-label,
+  .fractions-question-number, .fractions-level-description, .fractions-question-text,
+  .geometry-level-label, .geometry-question-number, .geometry-level-description, .geometry-question-text,
+  .compare-level-label, .compare-question-number, .compare-level-description, .compare-question-text, .compare-question-mark,
+  .word-search-title, .word-search-rule, .word-search-side-title, .word-search-rule-card strong,
+  .level-complete-title, .level-complete-description, .crossword-difficulty,
+  .crossword-learning-title, .crossword-learning-rule-title, .crossword-learning-rule-short,
+  .crossword-learning-rule-examples, .crossword-clues-title, .crossword-clue-direction,
+  .crossword-clue-text, .crossword-complete-title, .crossword-complete-text,
+  .crossword-letter-cell input, .crossword-cell-number, .celda input, .numero-celda,
+  .english-progress-text, .english-score-text, .english-main-icon, .english-question-text,
+  .english-result-title, .english-result-score, .english-result-message, .english-exit-button,
+  .food-progress-text, .food-score-text, .food-main-icon, .food-name,
+  .food-result-title, .food-result-score, .food-result-message, .food-exit-button,
+  .habitats-progress-text, .habitats-score-text, .habitats-main-icon, .habitats-animal,
+  .habitats-result-title, .habitats-result-score, .habitats-result-message, .habitats-exit-button,
+  .eat-progress-text, .eat-score-text, .eat-main-icon, .eat-animal,
+  .eat-result-title, .eat-result-score, .eat-result-message, .eat-exit-button,
+  .senses-progress-text, .senses-score-text, .senses-main-icon, .senses-situation,
+  .senses-result-title, .senses-result-score, .senses-result-message, .senses-exit-button,
+  .water-progress-text, .water-score-text, .water-main-icon, .water-question,
+  .water-result-title, .water-result-score, .water-result-message, .water-exit-button,
+  .titulo-banderas > *, .titulo-crucigrama > *, .dp-titulo > *,
+  .progreso-texto > *, .pregunta-titulo > *, .ayuda-banderas :is(span, p),
+  .info-banderas :is(h2, p), .dato strong, .victoria :is(h2, p), .final-text,
+  .tablero-titulo > *, .pistas-header > *, .pista-contenido > *, .mensaje-ayuda p, .ayuda-box :is(span, strong),
+  .dp-progreso > *, .dp-instruccion > *, .dp-pregunta h2, .dp-elemento, .dp-info :is(h2, p),
+  .dp-recordatorio p, .dp-victoria :is(h2, p), .dp-resultado > *, .dp-todos
+) {
+  color: var(--ink) !important;
+  text-shadow: none;
+}
+
+:root:is([data-theme='dark'], [data-theme='colorblind']) :is(
+  .english-exit-button, .food-exit-button, .habitats-exit-button,
+  .eat-exit-button, .senses-exit-button, .water-exit-button
+) {
+  border-color: var(--edge) !important;
+}
+
+:root:is([data-theme='dark'], [data-theme='colorblind']) .site-main :is(
+  .MuiButton-contained, .sociales-volver-btn, .nivel-indicador, .dp-nivel,
+  .siguiente-btn, .volver-mapa-btn, .reiniciar-btn, .comprobar-btn, .numero-pista,
+  .dp-siguiente, .dp-siguiente-nivel, .dp-reiniciar, .dp-volver-mapa,
+  .crossword-clue-number, .crossword-clue-length, .memory-card-front,
+  .language-level-number, .difficulty-select
+) {
+  background: var(--action-bg) !important;
+  color: #fff !important;
+}
+
+:root:is([data-theme='dark'], [data-theme='colorblind']) .site-main .MuiButton-contained:hover:not(:disabled) {
+  filter: brightness(1.13);
+}
+
+:root:is([data-theme='dark'], [data-theme='colorblind']) .site-main .MuiButton-contained:disabled:not(.correct-option, .wrong-option) {
+  opacity: 0.72;
+}
+
+:root:is([data-theme='dark'], [data-theme='colorblind']) .site-main :is(
+  .correct-option, .sums-option-correct, .compare-option-correct, .fractions-option-correct, .geometry-option-correct,
+  .opcion.correcta, .dp-opcion.correcta, .crossword-letter-cell.correct,
+  .memory-card-matched .memory-card-back, .word-search-cell.found-cell:not(.selected), .word-search-word.found
+) {
+  background: var(--correct-bg) !important;
+  color: #fff !important;
+  border-color: currentColor !important;
+}
+
+:root:is([data-theme='dark'], [data-theme='colorblind']) .site-main :is(
+  .wrong-option, .sums-option-wrong, .compare-option-wrong, .fractions-option-wrong, .geometry-option-wrong,
+  .opcion.incorrecta, .dp-opcion.incorrecta, .crossword-letter-cell.incorrect, .memory-card-error .memory-card-back
+) {
+  background: var(--incorrect-bg) !important;
+  color: #fff !important;
+  border-color: currentColor !important;
+}
+
+:root:is([data-theme='dark'], [data-theme='colorblind']) .site-main :is(
+  .correct-option, .sums-option-correct, .compare-option-correct, .fractions-option-correct, .geometry-option-correct
+) {
+  box-shadow: inset 0 0 0 2px #fff !important;
+}
+
+:root[data-theme='colorblind'] .site-main :is(
+  .wrong-option, .sums-option-wrong, .compare-option-wrong, .fractions-option-wrong, .geometry-option-wrong,
+  .opcion.incorrecta, .dp-opcion.incorrecta, .crossword-letter-cell.incorrect, .memory-card-error .memory-card-back
+) {
+  outline: 2px dashed #fff;
+  outline-offset: -5px;
+}
+
+:root:is([data-theme='dark'], [data-theme='colorblind']) .site-main .crossword-letter-cell:is(.correct, .incorrect) :is(input, .crossword-cell-number) {
+  color: #fff !important;
+}
+
+:root:is([data-theme='dark'], [data-theme='colorblind']) :is(
+  .word-search-cell.selected, .crossword-letter-cell.hinted, .celda.palabra-activa, .pista.activa,
+  .crossword-difficulty.active, .nivel-btn.seleccionado, .dp-nivel-btn.activo
+) {
+  outline: 2px solid var(--focus);
+  outline-offset: -3px;
+  background: var(--panel-inset) !important;
+  color: var(--ink) !important;
+}
+
+:root:is([data-theme='dark'], [data-theme='colorblind']) :is(
+  .feedback-correct, .sums-feedback-correct, .compare-feedback-correct, .geometry-feedback-correct,
+  .fractions-feedback-correct, .resultado-correcto, .dp-mensaje.correcto,
+  .english-feedback.success, .food-feedback.success, .habitats-feedback.success,
+  .eat-feedback.success, .senses-feedback.success, .water-feedback.success
+) {
+  color: var(--correct-ink) !important;
+}
+
+:root:is([data-theme='dark'], [data-theme='colorblind']) :is(
+  .feedback-error, .sums-feedback-error, .compare-feedback-error, .geometry-feedback-error,
+  .fractions-feedback-error, .resultado-error, .dp-mensaje.incorrecto,
+  .english-feedback.error, .food-feedback.error, .habitats-feedback.error,
+  .eat-feedback.error, .senses-feedback.error, .water-feedback.error
+) {
+  color: var(--incorrect-ink) !important;
+}
+
+:root:is([data-theme='dark'], [data-theme='colorblind']) :is(
+  .resultado-correcto, .dp-mensaje.correcto, .resultado-error, .dp-mensaje.incorrecto
+) {
+  background: var(--panel-inset);
+}
+
+:root:is([data-theme='dark'], [data-theme='colorblind']) .celda input.input-correcto {
+  color: var(--correct-ink) !important;
+  text-decoration: underline;
+}
+
+:root[data-theme='colorblind'] .home-container :is(.subject-card, .feature-box) {
+  background: var(--panel-bg);
+  border: 1px solid var(--edge);
+  box-shadow: none;
+}
+
+:root[data-theme='colorblind'] .home-container :is(.subject-card-title, .subject-icon-box svg, .feature-icon svg) {
+  color: var(--action-bg);
+}
+
+:root[data-theme='colorblind'] :is(.hero-badge, .home-cta-button) {
+  background: var(--action-bg) !important;
+  color: #fff !important;
+}
+
+:root[data-theme='colorblind'] .piano-key {
+  background: #004781 !important;
+}
+
+:root[data-theme='colorblind'] .piano-key.active-light {
+  background: #894000 !important;
+  outline: 3px dashed #fff;
+  outline-offset: -7px;
+  filter: none;
+}
+
+:root[data-theme='colorblind'] .fraction-slice-filled {
+  fill: var(--action-bg);
+}
+
+:root[data-theme='dark'] .fraction-outline {
+  stroke: var(--edge);
+}

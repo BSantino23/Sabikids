@@ -1,118 +1,59 @@
-import React, { createContext, useContext, useState, useMemo } from 'react';
-import { createTheme, ThemeProvider, CssBaseline, GlobalStyles, Box } from '@mui/material';
+import { createContext, useContext, useLayoutEffect, useMemo, useState } from 'react';
+import { createTheme, ThemeProvider, CssBaseline } from '@mui/material';
 
-const ThemeContext = createContext();
-
+const ThemeContext = createContext(null);
 export const useThemeMode = () => useContext(ThemeContext);
+
+const palettes = Object.freeze({
+  light: {
+    primary: { main: '#1565c0' },
+    background: { default: '#f8fafc', paper: '#ffffff' },
+    text: { primary: '#17253a', secondary: '#465972' },
+  },
+  dark: {
+    mode: 'dark',
+    primary: { main: '#a6caff', contrastText: '#101c31' },
+    background: { default: '#101826', paper: '#1b2a40' },
+    text: { primary: '#f2f6ff', secondary: '#c1cfe3' },
+    success: { main: '#a4e6bd' },
+    error: { main: '#ffb6af' },
+  },
+  colorblind: {
+    primary: { main: '#004781', contrastText: '#fff' },
+    secondary: { main: '#694000' },
+    background: { default: '#f3f6fc', paper: '#ffffff' },
+    text: { primary: '#12233a', secondary: '#384d67' },
+    success: { main: '#00569a' },
+    error: { main: '#894000' },
+    warning: { main: '#894000' },
+  },
+});
 
 export function CustomThemeProvider({ children }) {
   const [mode, setMode] = useState(() => {
-    return localStorage.getItem('themeMode') || 'light';
+    try {
+      const stored = localStorage.getItem('themeMode');
+      return Object.hasOwn(palettes, stored) ? stored : 'light';
+    } catch {
+      return 'light';
+    }
   });
+  const theme = useMemo(() => createTheme({ palette: palettes[mode] }), [mode]);
 
-  const changeMode = (newMode) => {
-    setMode(newMode);
-    localStorage.setItem('themeMode', newMode);
-  };
-
-  const theme = useMemo(() => {
-    if (mode === 'dark') {
-      return createTheme({
-        palette: {
-          mode: 'dark',
-          primary: { main: '#90caf9' },
-          secondary: { main: '#ce93d8' },
-          background: {
-            default: '#121212',
-            paper: '#1e1e1e',
-          },
-          text: {
-            primary: '#ffffff',
-            secondary: 'rgba(255, 255, 255, 0.7)',
-          },
-        },
-      });
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = mode;
+    try {
+      localStorage.setItem('themeMode', mode);
+    } catch {
+      // El tema sigue activo mientras la página esté abierta.
     }
-
-    if (mode === 'colorblind') {
-      return createTheme({
-        palette: {
-          mode: 'light',
-          primary: { main: '#005ab5' },
-          secondary: { main: '#dc267f' },
-          warning: { main: '#fe6100' },
-          info: { main: '#785ef0' },
-          background: {
-            default: '#f4f6f8',
-            paper: '#ffffff',
-          },
-          text: {
-            primary: '#000000',
-            secondary: '#222222',
-          },
-        },
-      });
-    }
-
-    return createTheme({
-      palette: {
-        mode: 'light',
-        primary: { main: '#1976d2' },
-        secondary: { main: '#9c27b0' },
-        background: {
-          default: '#f8fafc',
-          paper: '#ffffff',
-        },
-        text: {
-          primary: '#000000',
-          secondary: 'rgba(0, 0, 0, 0.6)',
-        },
-      },
-    });
   }, [mode]);
 
   return (
-    <ThemeContext.Provider value={{ mode, setMode: changeMode }}>
+    <ThemeContext.Provider value={{ mode, setMode }}>
       <ThemeProvider theme={theme}>
-        <CssBaseline />
-        <GlobalStyles
-          styles={{
-            'html, body, #root': {
-              minHeight: '100vh',
-              margin: 0,
-              padding: 0,
-              backgroundColor: theme.palette.background.default,
-              color: theme.palette.text.primary,
-              transition: 'background-color 0.3s ease, color 0.3s ease',
-            },
-            ...(mode === 'colorblind' && {
-              'button:focus, a:focus, input:focus': {
-                outline: '3px solid #fe6100 !important',
-              },
-              '*': {
-                fontWeight: '600 !important',
-              },
-            }),
-          }}
-        />
-        <Box
-          sx={{
-            minHeight: '100vh',
-            display: 'flex',
-            flexDirection: 'column',
-            backgroundColor: 'background.default',
-            color: 'text.primary',
-            ...(mode === 'colorblind' && {
-              '& .MuiPaper-root': {
-                borderColor: '#005ab5',
-                borderWidth: '2px',
-                borderStyle: 'solid',
-              },
-            }),
-          }}
-        >
-          {children}
-        </Box>
+        <CssBaseline enableColorScheme />
+        <div className="site-shell">{children}</div>
       </ThemeProvider>
     </ThemeContext.Provider>
   );

@@ -15,10 +15,24 @@
     />
 
     <title>Sabikids</title>
+    <style>
+      #startup-status {
+        margin: 4rem auto;
+        max-width: 30rem;
+        padding: 0 1rem;
+        font: 1rem system-ui, sans-serif;
+        text-align: center;
+      }
+    </style>
   </head>
 
   <body>
+    <div id="startup-status">
+      <p id="startup-message" role="status">Cargando Sabikids…</p>
+      <button id="startup-retry" type="button" hidden>Volver a cargar</button>
+      <noscript>Activá JavaScript para jugar en Sabikids.</noscript>
+    </div>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/bootstrap.js"></script>
   </body>
 </html>

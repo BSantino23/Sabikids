@@ -191,7 +191,7 @@
     el CENTRO del juego
   */
   transform:
-    translate(-50%, -50%) !important;
+    translate(-50%, -50%);
 
   transition:
     none !important;
@@ -223,7 +223,7 @@
 
 .game-spot:hover {
   transform:
-    translate(-50%, -50%) !important;
+    translate(-50%, -50%);
 }
 
 
@@ -426,85 +426,6 @@
 
     padding:
       5px 10px;
-  }
-
-}
-
-
-@media (max-width: 700px) {
-
-  .math-page {
-    height:
-      auto;
-
-    min-height:
-      calc(100vh - 64px);
-
-    overflow-y:
-      auto;
-  }
-
-
-  .math-header {
-    flex-direction:
-      column;
-
-    gap:
-      8px;
-  }
-
-
-  .back-subjects-button {
-    position:
-      static !important;
-
-    align-self:
-      flex-start;
-  }
-
-
-  .math-map-wrapper {
-    min-height:
-      600px;
-
-    overflow-x:
-      auto;
-  }
-
-
-  .math-map-container {
-    min-width:
-      700px;
-  }
-
-
-  .game-spot-image {
-    width:
-      115px;
-  }
-
-
-  .memotest-spot
-  .game-spot-image,
-  .calculo-spot
-  .game-spot-image,
-  .fracciones-spot
-  .game-spot-image,
-  .comparacion-spot
-  .game-spot-image,
-  .geometria-spot
-  .game-spot-image {
-    width:
-      110px;
-  }
-
-
-  .game-spot-title {
-    font-size:
-      0.72rem !important;
-
-    padding:
-      4px 8px;
   }
 
 }
