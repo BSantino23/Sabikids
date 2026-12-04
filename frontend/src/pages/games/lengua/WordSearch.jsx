@@ -11,9 +11,17 @@ import {
 
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import RefreshIcon from '@mui/icons-material/Refresh';
+import CelebrationIcon from '@mui/icons-material/Celebration';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import HighlightOffIcon from '@mui/icons-material/HighlightOff';
+import LockOpenIcon from '@mui/icons-material/LockOpen';
+import SearchIcon from '@mui/icons-material/Search';
+import StarIcon from '@mui/icons-material/Star';
+import StarBorderIcon from '@mui/icons-material/StarBorder';
 
 import { useNavigate } from 'react-router-dom';
 
+import GameResultStatus, { useSavedResult } from "../../../components/GameResultStatus";
 import '../../../styles/lengua/WordSearch.css';
 
 
@@ -731,6 +739,7 @@ function sameCells(
 export default function WordSearch() {
   const navigate =
     useNavigate();
+  const result = useSavedResult("lengua_sopa_letras");
 
   const [
     difficulty,
@@ -894,7 +903,7 @@ export default function WordSearch() {
       if (!target) {
 
         setMessage(
-          '❌ Esa selección no forma una palabra correcta.'
+          <><HighlightOffIcon fontSize="inherit" /> Esa selección no forma una palabra correcta.</>
         );
 
         return;
@@ -961,12 +970,15 @@ export default function WordSearch() {
       ) {
 
         setMessage(
-          '🎉 ¡Encontraste todas las palabras!'
+          <><CelebrationIcon fontSize="inherit" /> ¡Encontraste todas las palabras!</>
         );
 
-        saveLevelProgress(
-          stars
-        );
+        void result.save(stars);
+        try {
+          saveLevelProgress(stars);
+        } catch {
+          // El registro de la cuenta sigue disponible cuando falla el almacenamiento local.
+        }
 
         setTimeout(
           () => {
@@ -982,7 +994,7 @@ export default function WordSearch() {
       } else {
 
         setMessage(
-          `✅ ¡Muy bien! Encontraste ${target.word}.`
+          <><CheckCircleIcon fontSize="inherit" /> ¡Muy bien! Encontraste {target.word}.</>
         );
 
       }
@@ -1097,7 +1109,7 @@ export default function WordSearch() {
       {successAnimation && (
 
         <Box className="word-found-effect">
-          ✨ ¡Palabra encontrada! ✨
+          <CheckCircleIcon fontSize="inherit" /> ¡Palabra encontrada!
         </Box>
 
       )}
@@ -1173,7 +1185,7 @@ export default function WordSearch() {
 
           <Box className="word-search-score">
 
-            ⭐ {foundWords.length}
+            <StarIcon fontSize="inherit" /> {foundWords.length}
             {' / '}
             {puzzle.words.length}
 
@@ -1304,8 +1316,8 @@ export default function WordSearch() {
                   >
 
                     {found
-                      ? '✅'
-                      : '🔎'}{' '}
+                      ? <CheckCircleIcon fontSize="inherit" titleAccess="Encontrada" />
+                      : <SearchIcon fontSize="inherit" titleAccess="Por encontrar" />}{' '}
 
                     {item.word}
 
@@ -1372,9 +1384,10 @@ export default function WordSearch() {
         <Box className="level-complete-overlay">
 
           <Box className="level-complete-card">
+            <GameResultStatus result={result} />
 
             <Typography className="level-complete-celebration">
-              🎉
+              <CelebrationIcon fontSize="inherit" />
             </Typography>
 
 
@@ -1383,16 +1396,12 @@ export default function WordSearch() {
             </Typography>
 
 
-            <Typography className="level-complete-stars">
-
-              {'⭐'.repeat(
-                stars
-              )}
-
-              {'☆'.repeat(
-                3 - stars
-              )}
-
+            <Typography className="level-complete-stars" role="img" aria-label={`${stars} de 3 estrellas`}>
+              {[1, 2, 3].map((number) => (
+                number <= stars
+                  ? <StarIcon key={number} fontSize="inherit" />
+                  : <StarBorderIcon key={number} fontSize="inherit" />
+              ))}
             </Typography>
 
 
@@ -1412,7 +1421,7 @@ export default function WordSearch() {
 
 
             <Typography className="level-complete-unlocked">
-              🔓 ¡Desbloqueaste el Nivel 2!
+              <LockOpenIcon fontSize="inherit" /> ¡Desbloqueaste el Nivel 2!
             </Typography>
 
 

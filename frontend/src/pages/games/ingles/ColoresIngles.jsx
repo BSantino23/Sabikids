@@ -65,6 +65,7 @@ const questions = [
 export default function ColoresIngles() {
   return (
     <EnglishQuizGame
+      gameKey="ingles_colores"
       title="Colores"
       subtitle="Elegí cómo se dice cada color en inglés"
       questions={questions}

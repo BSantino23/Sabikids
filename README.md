@@ -15,7 +15,7 @@ El backend NestJS está en `backend/src` y se organiza por módulos de autentica
 
 - `POST /api/auth/register`
 - `POST /api/auth/login`
-- `GET /api/progress/:userId/:gameKey`
+- `GET /api/progress/:gameKey`
 - `POST /api/progress`
 - `GET /test-db`
 
@@ -25,13 +25,13 @@ Los archivos Flask que estaban en `backend/` se conservan como referencia de la 
 
 ## GraphQL
 
-El resolver `gameProgress` consulta la tabla `game_progress` y devuelve datos reales. GraphiQL está disponible en desarrollo en `http://localhost:5000/graphql`.
+El resolver `gameProgress` consulta la tabla `game_progress` para la cuenta de la sesión. Iniciá sesión en Sabikids antes de usar GraphiQL en `http://localhost:5000/graphql`. Usá el mismo nombre de host en Vite y GraphiQL para compartir la cookie del navegador.
 
 Ejemplo:
 
 ```graphql
 query {
-  gameProgress(userId: 1, gameKey: "sumas_restas") {
+  gameProgress(gameKey: "sumas_restas") {
     user_id
     game_key
     current_level
@@ -43,13 +43,13 @@ query {
 }
 ```
 
-La API REST se conserva para el frontend existente. Para consultar progreso, el `userId` debe existir en `users`.
+La consulta REST y el guardado usan la cookie de sesión. El guardado toma `game_key` y `score`, con `level` y `moves` opcionales. La ruta anterior `GET /api/progress/:userId/:gameKey` y el argumento opcional `userId` de GraphQL requieren que el ID coincida con el de la sesión.
 
 ## Microservicio de progreso
 
 El proceso independiente de progreso escucha por TCP (por defecto `127.0.0.1:8877`). La API NestJS envía el patrón `progress.save` cuando recibe `POST /api/progress`. El microservicio valida la jugada, calcula desbloqueo de nivel y mejores resultados, y persiste el progreso en MySQL. La comunicación se puede comprobar desde la API con `GET /api/progress/microservice-health`.
 
-El campo `moves` es opcional para admitir juegos como Piano Mágico, que no lo envía; los demás juegos pueden seguir enviándolo. El microservicio conserva la puntuación más alta, el menor número de movimientos y el mayor nivel desbloqueado.
+El microservicio conserva la puntuación más alta, el menor número de movimientos registrado y el mayor nivel desbloqueado. Los juegos que implementan desbloqueos envían `level`. Los demás guardan el resultado de la actividad, como el puntaje, las estrellas o las palabras completadas.
 
 ## Instalación y ejecución
 
@@ -103,7 +103,7 @@ La API REST, GraphQL y el frontend quedan disponibles en `http://localhost:5000`
 
 ## Paneles de cuenta
 
-- `/mi-cuenta` muestra el perfil y el progreso registrado en MySQL.
+- `/mi-cuenta` muestra el perfil y los resultados guardados en MySQL, agrupados por materia.
 - `/admin` permite consultar las cuentas registradas y buscar por nombre, apellido o correo. Para habilitar el acceso, agregá los `id_usuario` de las cuentas administradoras a `ADMIN_USER_IDS` en `backend/.env`, separados por comas, y reiniciá la API.
 
 La sesión dura hasta 12 horas y se guarda en memoria en la API. Al reiniciar el servidor hay que volver a iniciar sesión. En desarrollo Vite reenvía `/api` al backend. En producción, serví el frontend y el proxy de `/api` bajo el mismo origen HTTPS.

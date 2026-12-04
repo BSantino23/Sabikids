@@ -57,6 +57,7 @@ const questions = [
 export default function VocabularioIngles() {
   return (
     <EnglishQuizGame
+      gameKey="ingles_vocabulario"
       title="Vocabulario"
       subtitle="Elegí la palabra correcta en inglés"
       questions={questions}

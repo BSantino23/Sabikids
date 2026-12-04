@@ -17,10 +17,10 @@ export class SessionService {
     this.end(request);
     const token = randomBytes(32).toString('hex');
     this.sessions.set(token, { userId, expiresAt: now + SESSION_DURATION });
-    return this.cookie(token, SESSION_DURATION / 1000);
+    return [this.cookie(token, SESSION_DURATION / 1000), this.cookie('', 0, '/api/auth')];
   }
 
-  getUserId(request: IncomingMessage) {
+  getUserId(request?: IncomingMessage) {
     const token = this.getToken(request);
     const session = this.sessions.get(token);
     if (!session || session.expiresAt <= Date.now()) {
@@ -32,18 +32,18 @@ export class SessionService {
 
   end(request: IncomingMessage) {
     this.sessions.delete(this.getToken(request));
-    return this.cookie('', 0);
+    return [this.cookie('', 0), this.cookie('', 0, '/api/auth')];
   }
 
-  private getToken(request: IncomingMessage) {
-    const cookie = request.headers.cookie?.split(';')
+  private getToken(request?: IncomingMessage) {
+    const cookie = request?.headers.cookie?.split(';')
       .map((part) => part.trim())
-      .find((part) => part.startsWith(`${COOKIE_NAME}=`));
+      .filter((part) => part.startsWith(`${COOKIE_NAME}=`)).at(-1);
     return cookie?.slice(COOKIE_NAME.length + 1) ?? '';
   }
 
-  private cookie(token: string, maxAge: number) {
+  private cookie(token: string, maxAge: number, path = '/') {
     const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
-    return `${COOKIE_NAME}=${token}; Path=/api/auth; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${secure}`;
+    return `${COOKIE_NAME}=${token}; Path=${path}; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${secure}`;
   }
 }

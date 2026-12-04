@@ -1,6 +1,6 @@
 import { Controller } from '@nestjs/common';
 import { MessagePattern, Payload } from '@nestjs/microservices';
-import { SaveProgressDto } from '../progress/dto/save-progress.dto';
+import { SaveProgressCommand } from '../progress/dto/save-progress.dto';
 import { ProgressMicroserviceService } from './progress-microservice.service';
 
 @Controller()
@@ -8,7 +8,7 @@ export class ProgressMicroserviceController {
   constructor(private readonly progressService: ProgressMicroserviceService) {}
 
   @MessagePattern({ cmd: 'progress.save' })
-  saveProgress(@Payload() payload: SaveProgressDto) {
+  saveProgress(@Payload() payload: SaveProgressCommand) {
     return this.progressService.save(payload);
   }
 

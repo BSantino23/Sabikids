@@ -6,6 +6,8 @@ import PetsIcon from "@mui/icons-material/Pets";
 import RestaurantIcon from "@mui/icons-material/Restaurant";
 import { useNavigate } from "react-router-dom";
 
+import GameResultStatus, { useSavedResult } from "../../../components/GameResultStatus";
+
 import "../../../styles/naturales/QueComen.css";
 
 const QUESTIONS = [
@@ -59,6 +61,7 @@ function shuffleArray(array) {
 
 export default function QueComen() {
   const navigate = useNavigate();
+  const result = useSavedResult("que_comen");
 
   const [questions, setQuestions] = useState(() =>
     shuffleArray(QUESTIONS).slice(0, 8)
@@ -94,6 +97,7 @@ export default function QueComen() {
   const handleNext = () => {
     if (currentIndex === questions.length - 1) {
       setFinished(true);
+      void result.save(score);
       return;
     }
 
@@ -222,6 +226,7 @@ export default function QueComen() {
           </>
         ) : (
           <Box className="eat-result-box">
+            <GameResultStatus result={result} />
             <Typography className="eat-result-title">
               Juego terminado
             </Typography>

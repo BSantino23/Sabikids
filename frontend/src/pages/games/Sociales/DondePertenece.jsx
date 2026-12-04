@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import GameResultStatus, { useSavedResult } from "../../../components/GameResultStatus";
 import { useNavigate } from "react-router-dom";
 
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
@@ -125,6 +126,7 @@ const niveles = [
 
 export default function DondePertenece() {
   const navigate = useNavigate();
+  const result = useSavedResult("sociales_donde_pertenece");
 
   const [nivelActual, setNivelActual] = useState(0);
   const [preguntaActual, setPreguntaActual] = useState(0);
@@ -162,6 +164,7 @@ export default function DondePertenece() {
       setEstado("");
     } else {
       setFinalizado(true);
+      void result.save(correctas);
     }
   };
 
@@ -454,6 +457,7 @@ export default function DondePertenece() {
         <div className="dp-overlay">
 
           <div className="dp-victoria">
+            <GameResultStatus result={result} />
 
             <div className="dp-victoria-icon">
               <CelebrationRoundedIcon />

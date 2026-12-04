@@ -6,7 +6,7 @@ import {
   isValidProgressInput,
   ProgressSnapshot,
 } from '../progress/progress-calculator';
-import { SaveProgressDto } from '../progress/dto/save-progress.dto';
+import { SaveProgressCommand } from '../progress/dto/save-progress.dto';
 
 interface UserRow extends RowDataPacket {
   id_usuario: number;
@@ -23,7 +23,7 @@ interface ProgressRow extends RowDataPacket, ProgressSnapshot {
 export class ProgressMicroserviceService {
   constructor(private readonly database: MysqlDatabaseService) {}
 
-  async save(input: SaveProgressDto) {
+  async save(input: SaveProgressCommand) {
     if (!isValidProgressInput(input)) {
       return {
         ok: false,

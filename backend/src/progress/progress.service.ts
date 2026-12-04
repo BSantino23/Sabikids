@@ -3,7 +3,7 @@ import { ClientProxy } from '@nestjs/microservices';
 import { RowDataPacket } from 'mysql2/promise';
 import { lastValueFrom, timeout } from 'rxjs';
 import { MysqlDatabaseService } from '../database/mysql-database.service';
-import { SaveProgressDto } from './dto/save-progress.dto';
+import { SaveProgressCommand } from './dto/save-progress.dto';
 import { GameProgressType } from './game-progress.type';
 
 interface ProgressRow extends RowDataPacket {
@@ -67,12 +67,12 @@ export class ProgressService {
         };
   }
 
-  async saveGameProgress(dto: SaveProgressDto) {
+  async saveGameProgress(dto: SaveProgressCommand) {
     let response: SaveProgressResponse;
     try {
       response = await lastValueFrom(
         this.microservice
-          .send<SaveProgressResponse, SaveProgressDto>({ cmd: 'progress.save' }, dto)
+          .send<SaveProgressResponse, SaveProgressCommand>({ cmd: 'progress.save' }, dto)
           .pipe(timeout(7000)),
       );
     } catch {

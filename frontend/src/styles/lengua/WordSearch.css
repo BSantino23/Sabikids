@@ -1117,6 +1117,9 @@
 
 
 .level-complete-stars {
+  display: flex;
+  justify-content: center;
+  gap: 0.25em;
   margin:
     15px
     0 !important;
@@ -1128,8 +1131,10 @@
       3rem
     ) !important;
 
-  letter-spacing:
-    5px;
+}
+
+:is(.word-search-score, .word-search-word, .word-search-message, .word-found-effect, .level-complete-unlocked) > svg {
+  vertical-align: -0.12em;
 }
 
 

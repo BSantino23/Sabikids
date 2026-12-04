@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import GameResultStatus, { useSavedResult } from "../../../components/GameResultStatus";
 import { useNavigate } from "react-router-dom";
 
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
@@ -116,12 +117,16 @@ const niveles = [
 
 export default function Banderas() {
   const navigate = useNavigate();
+  const result = useSavedResult("sociales_banderas");
 
   const [nivelActual, setNivelActual] = useState(0);
   const [preguntaActual, setPreguntaActual] = useState(0);
   const [respuestaSeleccionada, setRespuestaSeleccionada] = useState(null);
   const [correcta, setCorrecta] = useState(null);
   const [completado, setCompletado] = useState(false);
+
+  const avance = useRef(null);
+  useEffect(() => () => clearTimeout(avance.current), []);
 
   const nivel = niveles[nivelActual];
   const pregunta = nivel.preguntas[preguntaActual];
@@ -134,13 +139,14 @@ export default function Banderas() {
     if (respuesta === pregunta.pais) {
       setCorrecta(true);
 
-      setTimeout(() => {
+      avance.current = setTimeout(() => {
         if (preguntaActual < nivel.preguntas.length - 1) {
           setPreguntaActual((prev) => prev + 1);
           setRespuestaSeleccionada(null);
           setCorrecta(null);
         } else {
           setCompletado(true);
+          void result.save(nivel.preguntas.length);
         }
       }, 900);
     } else {
@@ -149,6 +155,7 @@ export default function Banderas() {
   };
 
   const seleccionarNivel = (index) => {
+    clearTimeout(avance.current);
     setNivelActual(index);
     setPreguntaActual(0);
     setRespuestaSeleccionada(null);
@@ -157,6 +164,7 @@ export default function Banderas() {
   };
 
   const reiniciar = () => {
+    clearTimeout(avance.current);
     setPreguntaActual(0);
     setRespuestaSeleccionada(null);
     setCorrecta(null);
@@ -427,6 +435,7 @@ export default function Banderas() {
         <div className="victoria-overlay">
 
           <div className="victoria">
+            <GameResultStatus result={result} />
 
             <div className="victoria-icon">
               <CelebrationRoundedIcon />

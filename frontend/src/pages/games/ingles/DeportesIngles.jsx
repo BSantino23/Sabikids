@@ -57,6 +57,7 @@ const questions = [
 export default function DeportesIngles() {
   return (
     <EnglishQuizGame
+      gameKey="ingles_deportes"
       title="Deportes"
       subtitle="Elegí cómo se dice cada deporte en inglés"
       questions={questions}

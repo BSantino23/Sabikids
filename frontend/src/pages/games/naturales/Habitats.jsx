@@ -5,6 +5,8 @@ import RestartAltIcon from "@mui/icons-material/RestartAlt";
 import PetsIcon from "@mui/icons-material/Pets";
 import { useNavigate } from "react-router-dom";
 
+import GameResultStatus, { useSavedResult } from "../../../components/GameResultStatus";
+
 import "../../../styles/naturales/Habitats.css";
 
 const QUESTIONS = [
@@ -64,6 +66,7 @@ function shuffleArray(array) {
 
 export default function Habitats() {
   const navigate = useNavigate();
+  const result = useSavedResult("habitats");
 
   const [questions, setQuestions] = useState(() =>
     shuffleArray(QUESTIONS).slice(0, 8)
@@ -99,6 +102,7 @@ export default function Habitats() {
   const handleNext = () => {
     if (currentIndex === questions.length - 1) {
       setFinished(true);
+      void result.save(score);
       return;
     }
 
@@ -221,6 +225,7 @@ export default function Habitats() {
           </>
         ) : (
           <Box className="habitats-result-box">
+            <GameResultStatus result={result} />
             <Typography className="habitats-result-title">
               Juego terminado
             </Typography>

@@ -9,6 +9,8 @@ import UmbrellaIcon from "@mui/icons-material/Umbrella";
 import WavesIcon from "@mui/icons-material/Waves";
 import { useNavigate } from "react-router-dom";
 
+import GameResultStatus, { useSavedResult } from "../../../components/GameResultStatus";
+
 import "../../../styles/naturales/CicloAgua.css";
 
 const QUESTIONS = [
@@ -79,6 +81,7 @@ function shuffleArray(array) {
 
 export default function CicloAgua() {
   const navigate = useNavigate();
+  const result = useSavedResult("ciclo_agua");
 
   const [questions, setQuestions] = useState(() =>
     shuffleArray(QUESTIONS).slice(0, 8)
@@ -114,6 +117,7 @@ export default function CicloAgua() {
   const handleNext = () => {
     if (currentIndex === questions.length - 1) {
       setFinished(true);
+      void result.save(score);
       return;
     }
 
@@ -237,6 +241,7 @@ export default function CicloAgua() {
           </>
         ) : (
           <Box className="water-result-box">
+            <GameResultStatus result={result} />
             <Typography className="water-result-title">
               Juego terminado
             </Typography>

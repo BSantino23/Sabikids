@@ -9,6 +9,8 @@ import RestaurantIcon from "@mui/icons-material/Restaurant";
 import SpaIcon from "@mui/icons-material/Spa";
 import { useNavigate } from "react-router-dom";
 
+import GameResultStatus, { useSavedResult } from "../../../components/GameResultStatus";
+
 import "../../../styles/naturales/Sentidos.css";
 
 const QUESTIONS = [
@@ -83,6 +85,7 @@ function shuffleArray(array) {
 
 export default function Sentidos() {
   const navigate = useNavigate();
+  const result = useSavedResult("sentidos");
 
   const [questions, setQuestions] = useState(() =>
     shuffleArray(QUESTIONS).slice(0, 8)
@@ -118,6 +121,7 @@ export default function Sentidos() {
   const handleNext = () => {
     if (currentIndex === questions.length - 1) {
       setFinished(true);
+      void result.save(score);
       return;
     }
 
@@ -241,6 +245,7 @@ export default function Sentidos() {
           </>
         ) : (
           <Box className="senses-result-box">
+            <GameResultStatus result={result} />
             <Typography className="senses-result-title">
               Juego terminado
             </Typography>

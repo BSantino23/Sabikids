@@ -7,6 +7,7 @@ import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../context/AuthContext';
+import GameResultStatus, { useSavedResult } from '../../../components/GameResultStatus';
 
 import '../../../styles/musica/PianoMagico.css';
 
@@ -21,6 +22,7 @@ const NOTAS = [
 export default function PianoMagico() {
   const navigate = useNavigate();
   const { usuario } = useAuth();
+  const result = useSavedResult('piano-magico');
   const [secuencia, setSecuencia] = useState([]);
   const [pasoUsuario, setPasoUsuario] = useState(0);
   const [estadoJuego, setEstadoJuego] = useState('inicio'); 
@@ -41,7 +43,7 @@ export default function PianoMagico() {
       setMaxPuntaje(localRecord);
       if (!userId) return;
       try {
-        const response = await fetch(`/api/progress/${userId}/piano-magico`, { signal: controller.signal });
+        const response = await fetch('/api/progress/piano-magico', { signal: controller.signal });
         if (response.ok) {
           const data = await response.json();
           if (!controller.signal.aborted) {
@@ -79,28 +81,11 @@ export default function PianoMagico() {
     }
   };
 
-  const guardarProgresoEnBackend = async (scoreFinal, nivelFinal) => {
+  const guardarProgresoEnBackend = (scoreFinal, nivelFinal) => {
+    void result.save(scoreFinal, Math.min(nivelFinal, 4));
     if (scoreFinal > maxPuntaje) {
       setMaxPuntaje(scoreFinal);
       localStorage.setItem(recordKey, scoreFinal);
-    }
-    if (!userId) return;
-
-    try {
-      await fetch('/api/progress', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          user_id: userId,
-          game_key: 'piano-magico',
-          score: scoreFinal,
-          level: Math.min(nivelFinal, 4),
-        }),
-      });
-    } catch (error) {
-      console.error('Error al guardar el progreso en el backend:', error);
     }
   };
 
@@ -211,6 +196,7 @@ export default function PianoMagico() {
 
       <Box className={`piano-game-container ${festejo ? 'festejo-animacion' : ''}`}>
         <Typography className="piano-message">{mensaje}</Typography>
+        <GameResultStatus result={result} />
 
         {(estadoJuego === 'inicio' || estadoJuego === 'perdido') && (
           <Button

@@ -15,14 +15,43 @@ import { requestApi } from '../api';
 import { useAuth } from '../context/AuthContext';
 import '../styles/AccountPanels.css';
 
-const games = new Map([
-  ['memory_tables', ['Memotest de Tablas', '/juegos/matematica/memotest', '/juegos/matematica/memotest.png']],
-  ['sumas_restas', ['Sumas y Restas', '/juegos/matematica/sumas-restas', '/juegos/matematica/sumas-restas.png']],
-  ['fracciones_visuales', ['Fracciones Visuales', '/juegos/matematica/fracciones-visuales', '/juegos/matematica/fracciones-visuales.png']],
-  ['mayor_menor_igual', ['Mayor, menor o igual', '/juegos/matematica/mayor-menor-igual', '/juegos/matematica/mayor-menor-igual.png']],
-  ['geometria', ['Geometría', '/juegos/matematica/geometria', '/juegos/matematica/geometria.png']],
-  ['piano-magico', ['Piano Mágico', '/juegos/musica/piano-magico', '/juegos/musica/isla_musica.png']],
-]);
+const subjects = [
+  { name: 'Matemática', path: 'matematica', levels: true, games: [
+    ['memory_tables', 'Memotest de Tablas', 'memotest', 'memotest.png'],
+    ['sumas_restas', 'Sumas y Restas', 'sumas-restas', 'sumas-restas.png'],
+    ['fracciones_visuales', 'Fracciones Visuales', 'fracciones-visuales', 'fracciones-visuales.png'],
+    ['mayor_menor_igual', 'Mayor, menor o igual', 'mayor-menor-igual', 'mayor-menor-igual.png'],
+    ['geometria', 'Geometría', 'geometria', 'geometria.png'],
+  ] },
+  { name: 'Lengua', path: 'lengua', games: [
+    ['lengua_sopa_letras', 'Sopa de Letras', 'sopa-letras', 'mapa-lengua.png', 'Mejor resultado en estrellas'],
+    ['lengua_crucigrama', 'Crucigrama', 'crucigrama', 'mapa-lengua.png', 'Más palabras completadas'],
+  ] },
+  { name: 'Ciencias Sociales', path: 'sociales', games: [
+    ['sociales_crucigrama', 'El Crucigrama Social', 'crucigrama', '/juegos/Sociales/juego1-crucigrama.png', 'Más palabras completadas'],
+    ['sociales_banderas', 'Reconocé las banderas', 'banderas', '/juegos/Sociales/juego2-banderas.png'],
+    ['sociales_donde_pertenece', '¿Dónde pertenece?', 'donde-pertenece', '/juegos/Sociales/juego3-mundo.png'],
+  ] },
+  { name: 'Ciencias Naturales', path: 'naturales', games: [
+    ['comida_saludable', 'Plato saludable', 'comida-saludable', 'estaciones/estacion-plato-saludable.png'],
+    ['habitats', 'Hábitats', 'habitats', 'estaciones/estacion-habitats.png'],
+    ['que_comen', 'Qué comen', 'que-comen', 'estaciones/estacion-que-comen.png'],
+    ['sentidos', 'Los sentidos', 'sentidos', 'estaciones/estacion-sentidos.png'],
+    ['ciclo_agua', 'Ciclo del agua', 'ciclo-agua', 'estaciones/estacion-ciclo-agua.png'],
+  ] },
+  { name: 'Inglés', path: 'ingles', games: [
+    ['ingles_vocabulario', 'Vocabulario', 'vocabulario', 'estaciones/estacion-vocabulario.png'],
+    ['ingles_animales', 'Animales', 'animales', 'estaciones/estacion-animales.png'],
+    ['ingles_colores', 'Colores', 'colores', 'estaciones/estacion-colores.png'],
+    ['ingles_deportes', 'Deportes', 'deportes', 'estaciones/estacion-deportes.png'],
+    ['ingles_rutinas', 'Rutinas', 'rutinas', 'estaciones/estacion-rutinas.png'],
+  ] },
+  { name: 'Música', path: 'musica', levels: true, games: [
+    ['piano-magico', 'Piano Mágico', 'piano-magico', 'isla_musica.png'],
+  ] },
+];
+
+const knownGames = new Set(subjects.flatMap(({ games }) => games.map(([key]) => key)));
 
 const numberFormat = new Intl.NumberFormat('es-AR');
 
@@ -86,8 +115,7 @@ function PanelStatus({ result }) {
   );
 }
 
-function ProgressCard({ entry }) {
-  const [name, path, image] = games.get(entry.game_key) ?? [entry.game_key.replace(/[_-]/g, ' ')];
+function ProgressCard({ entry, name, path, image, levels, scoreLabel = 'Mejor puntaje' }) {
 
   return (
     <li className="progress-card">
@@ -95,17 +123,19 @@ function ProgressCard({ entry }) {
         <span className="panel-symbol">
           {image ? <img src={image} alt="" loading="lazy" /> : <SportsEsportsOutlinedIcon />}
         </span>
-        <h3>
+        <h4>
           {path ? <Link to={path}>{name}</Link> : name}
-        </h3>
+        </h4>
       </div>
       <dl className="progress-card-stats">
+        {levels && (
+          <div>
+            <dt>Nivel desbloqueado</dt>
+            <dd>{numberFormat.format(entry.max_level)}</dd>
+          </div>
+        )}
         <div>
-          <dt>Nivel desbloqueado</dt>
-          <dd>{numberFormat.format(entry.max_level)}</dd>
-        </div>
-        <div>
-          <dt>Mejor puntaje</dt>
+          <dt>{scoreLabel}</dt>
           <dd>{numberFormat.format(entry.best_score)}</dd>
         </div>
         {entry.best_moves != null && (
@@ -116,6 +146,53 @@ function ProgressCard({ entry }) {
         )}
       </dl>
     </li>
+  );
+}
+
+function SubjectProgress({ progress }) {
+  const entries = new Map(progress.map((entry) => [entry.game_key, entry]));
+  const otherGames = progress.filter((entry) => !knownGames.has(entry.game_key));
+
+  return (
+    <div className="progress-subjects">
+      {subjects.map((subject) => {
+        const saved = subject.games.filter(([key]) => entries.has(key));
+        const base = `/juegos/${subject.path}`;
+        return (
+          <section key={subject.path}>
+            <div className="progress-subject-heading">
+              <h3><Link to={base}>{subject.name}</Link></h3>
+              <span>{saved.length} de {subject.games.length} con progreso</span>
+            </div>
+            {saved.length > 0 && (
+              <ul className="progress-grid">
+                {saved.map(([key, name, route, image, scoreLabel]) => (
+                  <ProgressCard
+                    key={key}
+                    entry={entries.get(key)}
+                    name={name}
+                    path={`${base}/${route}`}
+                    image={image?.startsWith('/') ? image : image && `${base}/${image}`}
+                    levels={subject.levels}
+                    scoreLabel={scoreLabel}
+                  />
+                ))}
+              </ul>
+            )}
+          </section>
+        );
+      })}
+      {otherGames.length > 0 && (
+        <section>
+          <h3>Otros juegos</h3>
+          <ul className="progress-grid">
+            {otherGames.map((entry) => (
+              <ProgressCard key={entry.game_key} entry={entry} name={entry.game_key.replace(/[_-]/g, ' ')} levels />
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
   );
 }
 
@@ -163,11 +240,7 @@ function UserPanel({ usuario }) {
               <p>Todavía no hay partidas guardadas.</p>
             </div>
           )}
-          {progress?.length > 0 && (
-            <ul className="progress-grid">
-              {progress.map((entry) => <ProgressCard key={entry.game_key} entry={entry} />)}
-            </ul>
-          )}
+          {progress && <SubjectProgress progress={progress} />}
         </Paper>
       </div>
     </PanelFrame>
