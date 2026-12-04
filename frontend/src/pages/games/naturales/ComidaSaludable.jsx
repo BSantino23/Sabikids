@@ -8,6 +8,8 @@ import FastfoodIcon from "@mui/icons-material/Fastfood";
 import LocalDrinkIcon from "@mui/icons-material/LocalDrink";
 import { useNavigate } from "react-router-dom";
 
+import GameResultStatus, { useSavedResult } from "../../../components/GameResultStatus";
+
 import "../../../styles/naturales/ComidaSaludable.css";
 
 const FOODS = [
@@ -35,6 +37,7 @@ function shuffleArray(array) {
 
 export default function ComidaSaludable() {
   const navigate = useNavigate();
+  const result = useSavedResult("comida_saludable");
 
   const [foods, setFoods] = useState(shuffleArray(FOODS).slice(0, 8));
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -61,6 +64,7 @@ export default function ComidaSaludable() {
   const handleNext = () => {
     if (currentIndex === foods.length - 1) {
       setFinished(true);
+      void result.save(score);
       return;
     }
 
@@ -190,6 +194,7 @@ export default function ComidaSaludable() {
           </>
         ) : (
           <Box className="food-result-box">
+            <GameResultStatus result={result} />
             <Typography className="food-result-title">
               Juego terminado
             </Typography>

@@ -1409,6 +1409,10 @@
     4rem !important;
 }
 
+:is(.crossword-learning-title, .crossword-clue-direction, .crossword-message) > svg {
+  vertical-align: -0.12em;
+}
+
 
 .crossword-complete-title {
   color:

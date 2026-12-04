@@ -194,11 +194,44 @@
   background: color-mix(in srgb, var(--panel-inset) 35%, var(--panel-bg));
 }
 
-.progress-card-title h3 {
+.progress-card-title h4 {
   margin: 0;
   font-size: 1rem;
   font-weight: 800;
   line-height: 1.25;
+}
+
+.progress-subjects {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.progress-subjects > section {
+  padding-top: 12px;
+  border-top: 1px solid var(--edge);
+}
+
+.progress-subject-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.progress-subjects h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.progress-subject-heading a {
+  color: inherit;
+}
+
+.progress-subject-heading span {
+  color: var(--muted-ink);
+  font-size: 0.875rem;
 }
 
 .progress-card-title a {

@@ -3,21 +3,17 @@ import { IsInt, IsNotEmpty, IsOptional, IsString, Max, MaxLength, Min } from 'cl
 import { MAX_LEVEL } from '../progress-calculator';
 
 export class SaveProgressDto {
-  @Type(() => Number)
-  @IsInt()
-  @Min(1)
-  user_id!: number;
-
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
   game_key!: string;
 
   @Type(() => Number)
+  @IsOptional()
   @IsInt()
   @Min(1)
   @Max(MAX_LEVEL)
-  level!: number;
+  level?: number;
 
   @Type(() => Number)
   @IsInt()
@@ -30,3 +26,5 @@ export class SaveProgressDto {
   @Min(1)
   moves?: number;
 }
+
+export type SaveProgressCommand = SaveProgressDto & { user_id: number };

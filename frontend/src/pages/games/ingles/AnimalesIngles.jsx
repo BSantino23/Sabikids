@@ -57,6 +57,7 @@ const questions = [
 export default function AnimalesIngles() {
   return (
     <EnglishQuizGame
+      gameKey="ingles_animales"
       title="Animales"
       subtitle="Elegí cómo se dice cada animal en inglés"
       questions={questions}

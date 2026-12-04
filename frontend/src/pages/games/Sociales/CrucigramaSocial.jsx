@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import GameResultStatus, { useSavedResult } from "../../../components/GameResultStatus";
 import { useNavigate } from "react-router-dom";
 
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
@@ -287,6 +288,7 @@ function construirTablero(nivel) {
 
 export default function CrucigramaSocial() {
   const navigate = useNavigate();
+  const result = useSavedResult("sociales_crucigrama");
 
   const [nivelActual, setNivelActual] = useState(0);
   const [respuestas, setRespuestas] = useState({});
@@ -327,6 +329,7 @@ export default function CrucigramaSocial() {
 
     if (todasCorrectas) {
       setCompletado(true);
+      void result.save(nivel.palabras.length);
     } else {
       setCompletado(false);
 
@@ -636,6 +639,7 @@ export default function CrucigramaSocial() {
         <div className="victoria-overlay">
 
           <div className="victoria">
+            <GameResultStatus result={result} />
 
             <div className="victoria-icon">
               <CelebrationRoundedIcon />

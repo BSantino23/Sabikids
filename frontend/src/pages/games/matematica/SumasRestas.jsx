@@ -397,7 +397,7 @@ export default function SumasRestas() {
         try {
           const response =
             await fetch(
-              `/api/progress/${user.id_usuario}/${GAME_KEY}`,
+              `/api/progress/${GAME_KEY}`,
               { signal: controller.signal }
             );
 
@@ -493,8 +493,6 @@ export default function SumasRestas() {
 
               body:
                 JSON.stringify({
-                  user_id:
-                    user.id_usuario,
 
                   game_key:
                     GAME_KEY,

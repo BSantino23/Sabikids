@@ -4,6 +4,8 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import RestartAltIcon from "@mui/icons-material/RestartAlt";
 import { useNavigate } from "react-router-dom";
 
+import GameResultStatus, { useSavedResult } from "../../../components/GameResultStatus";
+
 import "../../../styles/ingles/InglesGames.css";
 
 function shuffleArray(array) {
@@ -12,11 +14,13 @@ function shuffleArray(array) {
 
 export default function EnglishQuizGame({
   title,
+  gameKey,
   subtitle,
   questions,
   Icon,
 }) {
   const navigate = useNavigate();
+  const result = useSavedResult(gameKey);
 
   const [gameQuestions, setGameQuestions] = useState(() =>
     shuffleArray(questions).slice(0, 8)
@@ -52,6 +56,7 @@ export default function EnglishQuizGame({
   const handleNext = () => {
     if (currentIndex === gameQuestions.length - 1) {
       setFinished(true);
+      void result.save(score);
       return;
     }
 
@@ -181,6 +186,7 @@ export default function EnglishQuizGame({
           </>
         ) : (
           <Box className="english-result-box">
+            <GameResultStatus result={result} />
             <Typography className="english-result-title">
               Juego terminado
             </Typography>

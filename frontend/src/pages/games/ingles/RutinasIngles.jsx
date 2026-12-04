@@ -57,6 +57,7 @@ const questions = [
 export default function RutinasIngles() {
   return (
     <EnglishQuizGame
+      gameKey="ingles_rutinas"
       title="Rutinas"
       subtitle="Elegí cómo se dice cada rutina en inglés"
       questions={questions}

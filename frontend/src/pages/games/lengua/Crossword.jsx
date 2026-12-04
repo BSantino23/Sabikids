@@ -14,9 +14,15 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import LightbulbIcon from '@mui/icons-material/Lightbulb';
+import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import CelebrationIcon from '@mui/icons-material/Celebration';
+import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
+import MenuBookIcon from '@mui/icons-material/MenuBook';
 
 import { useNavigate } from 'react-router-dom';
 
+import GameResultStatus, { useSavedResult } from "../../../components/GameResultStatus";
 import '../../../styles/lengua/Crossword.css';
 
 
@@ -945,6 +951,7 @@ function getPuzzleRules(words) {
 export default function Crossword() {
   const navigate =
     useNavigate();
+  const result = useSavedResult("lengua_crucigrama");
 
   const inputRefs =
     useRef({});
@@ -1412,9 +1419,10 @@ export default function Crossword() {
 
     if (allCorrect) {
       setCompleted(true);
+      void result.save(puzzle.words.length);
 
       setMessage(
-        '🎉 ¡Excelente! Completaste todo el crucigrama.'
+        <><CelebrationIcon fontSize="inherit" /> ¡Excelente! Completaste todo el crucigrama.</>
       );
     } else {
       setCompleted(false);
@@ -1533,9 +1541,7 @@ export default function Crossword() {
     setChecked(false);
 
     setMessage(
-      `💡 Revelamos una letra. Te quedan ${
-        hintsRemaining - 1
-      } pistas.`
+      <><LightbulbIcon fontSize="inherit" /> Revelamos una letra. Te quedan {hintsRemaining - 1} pistas.</>
     );
   };
 
@@ -1771,7 +1777,7 @@ export default function Crossword() {
               <Box className="crossword-learning-box">
 
                 <Typography className="crossword-learning-title">
-                  📚 Reglas que estás practicando
+                  <MenuBookIcon fontSize="inherit" /> Reglas que estás practicando
                 </Typography>
 
 
@@ -2004,8 +2010,8 @@ export default function Crossword() {
                         {
                           item.direction ===
                           'horizontal'
-                            ? '➡ Horizontal'
-                            : '⬇ Vertical'
+                            ? <><ArrowForwardIcon fontSize="inherit" /> Horizontal</>
+                            : <><ArrowDownwardIcon fontSize="inherit" /> Vertical</>
                         }
                       </Typography>
 
@@ -2112,9 +2118,10 @@ export default function Crossword() {
         <Box className="crossword-complete-overlay">
 
           <Box className="crossword-complete-card">
+            <GameResultStatus result={result} />
 
             <Typography className="crossword-complete-icon">
-              🏆
+              <EmojiEventsIcon fontSize="inherit" />
             </Typography>
 
             <Typography className="crossword-complete-title">

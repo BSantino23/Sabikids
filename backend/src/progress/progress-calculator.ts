@@ -1,7 +1,7 @@
 export const MAX_LEVEL = 4;
 
 export interface ProgressInput {
-  level: number;
+  level?: number | null;
   score: number;
   moves?: number | null;
 }
@@ -17,7 +17,7 @@ export function calculateProgress(
   input: ProgressInput,
   previous?: ProgressSnapshot,
 ): ProgressSnapshot {
-  const unlockedLevel = Math.min(input.level + 1, MAX_LEVEL);
+  const unlockedLevel = input.level == null ? 1 : Math.min(input.level + 1, MAX_LEVEL);
   const bestMoves = input.moves == null
     ? previous?.best_moves ?? null
     : previous?.best_moves == null
@@ -41,9 +41,8 @@ export function isValidProgressInput(
     typeof input.game_key === 'string' &&
     input.game_key.trim().length > 0 &&
     input.game_key.length <= 100 &&
-    Number.isInteger(input.level) &&
-    (input.level as number) >= 1 &&
-    (input.level as number) <= MAX_LEVEL &&
+    (input.level == null ||
+      (Number.isInteger(input.level) && input.level >= 1 && input.level <= MAX_LEVEL)) &&
     Number.isInteger(input.score) &&
     (input.score as number) >= 0 &&
     (input.moves == null ||

@@ -44,3 +44,26 @@ test('valida el mensaje que recibe el microservicio', () => {
     false,
   );
 });
+
+test('guarda resultados sin nivel y conserva los desbloqueos anteriores', () => {
+  const result = { game_key: 'ingles_colores', user_id: 2, score: 6 };
+  assert.equal(isValidProgressInput(result), true);
+  assert.deepEqual(calculateProgress(result), {
+    current_level: 1,
+    max_level: 1,
+    best_score: 6,
+    best_moves: null,
+  });
+  assert.deepEqual(calculateProgress(result, {
+    current_level: 3,
+    max_level: 3,
+    best_score: 5,
+    best_moves: 9,
+  }), {
+    current_level: 3,
+    max_level: 3,
+    best_score: 6,
+    best_moves: 9,
+  });
+  assert.equal(isValidProgressInput({ ...result, level: 0 }), false);
+});
